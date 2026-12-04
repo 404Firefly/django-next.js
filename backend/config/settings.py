@@ -29,11 +29,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # tools yang dibutuhkan dalam pengembangan rest api
+    # yang dibutuhkan dalam pengembangan rest api
     "rest_framework",
     "corsheaders",
     "drf_spectacular",
     "django_filters",
+    "website",
 ]
 
 MIDDLEWARE = [
