@@ -1,0 +1,102 @@
+
+from rest_framework import viewsets, generics
+from rest_framework.permissions import IsAdminUser
+
+from rest_framework.parsers import (
+    JSONParser,
+    FormParser,
+    MultiPartParser,
+)
+
+from .models import (
+    Profil,
+    Pengurus,
+    Layanan,
+    Berita,
+    Agenda,
+    PesanMasuk,
+    TautanTerkait,
+    Formulir,
+)
+
+from .serializers import (
+    ProfilSerializer,
+    PengurusSerializer,
+    LayananSerializer,
+    BeritaSerializer,
+    AgendaSerializer,
+    PesanMasukSerializer,
+    TautanTerkaitSerializer,
+    FormulirSerializer,
+)
+
+class ProfilAdminView(generics.RetrieveUpdateAPIView):
+    queryset = Profil.objects.all()
+    serializer_class = ProfilSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]
+
+    def get_object(self):
+        return Profil.objects.first()
+
+class PengurusAdminViewSet(viewsets.ModelViewSet):
+    queryset = Pengurus.objects.all()
+    serializer_class = PengurusSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]
+
+class LayananAdminViewSet(viewsets.ModelViewSet):
+    queryset = Layanan.objects.all()
+    serializer_class = LayananSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]
+
+class BeritaAdminViewSet(viewsets.ModelViewSet):
+    queryset = Berita.objects.all()
+    serializer_class = BeritaSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]
+
+class AgendaAdminViewSet(viewsets.ModelViewSet):
+    queryset = Agenda.objects.all()
+    serializer_class = AgendaSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]
+
+class PesanMasukAdminViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = PesanMasuk.objects.all()
+    serializer_class = PesanMasukSerializer
+    permission_classes = [IsAdminUser]
+
+class TautanTerkaitAdminViewSet(viewsets.ModelViewSet):
+    queryset = TautanTerkait.objects.all()
+    serializer_class = TautanTerkaitSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]
+
+class FormulirAdminViewSet(viewsets.ModelViewSet):
+    queryset = Formulir.objects.all()
+    serializer_class = FormulirSerializer
+    permission_classes = [IsAdminUser]
+    parser_classes = [
+    JSONParser,
+    FormParser,
+    MultiPartParser,]

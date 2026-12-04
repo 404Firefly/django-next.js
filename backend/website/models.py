@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from django.utils import timezone
 
 
 class Profil(models.Model):
@@ -113,8 +114,24 @@ class Layanan(models.Model):
     def __str__(self):
         return self.nama
 
+class BeritaQuerySet(models.QuerySet):
+    def terbit(self):
+        return self.filter(
+            status="PUBLISHED",
+            tanggal_terbit__lte=timezone.now(),
+        )
+
+
+class BeritaManager(models.Manager):
+    def get_queryset(self):
+        return BeritaQuerySet(self.model, using=self._db)
+
+    def terbit(self):
+        return self.get_queryset().terbit()
 
 class Berita(models.Model):
+    objects = BeritaManager()
+    
     class Status(models.TextChoices):
         DRAF = "DRAFT", "Draf"
         TERBIT = "PUBLISHED", "Terbit"
