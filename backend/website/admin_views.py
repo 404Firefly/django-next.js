@@ -1,4 +1,5 @@
-
+from rest_framework.decorators import action
+from rest_framework.response import Response
 from rest_framework import viewsets, generics
 from rest_framework.permissions import IsAdminUser
 
@@ -79,9 +80,18 @@ class AgendaAdminViewSet(viewsets.ModelViewSet):
     MultiPartParser,]
 
 class PesanMasukAdminViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = PesanMasuk.objects.all()
+    queryset = PesanMasuk.objects.all().order_by("-waktu_kirim")
     serializer_class = PesanMasukSerializer
     permission_classes = [IsAdminUser]
+
+    @action(detail=True, methods=["patch"])
+    def tandai_dibaca(self, request, pk=None):
+        pesan = self.get_object()
+        pesan.sudah_dibaca = True
+        pesan.save(update_fields=["sudah_dibaca"])
+
+        serializer = self.get_serializer(pesan)
+        return Response(serializer.data)
 
 class TautanTerkaitAdminViewSet(viewsets.ModelViewSet):
     queryset = TautanTerkait.objects.all()

@@ -83,6 +83,14 @@ class PesanMasukSerializer(serializers.ModelSerializer):
             "waktu_kirim",
             "sudah_dibaca",
         )
+    def validate_pesan(self, value):
+        if len(value.strip()) < 20:
+            raise serializers.ValidationError(
+                "Pesan harus berisi minimal 20 karakter."
+            )
+
+        return value
+        
 
 
 class TautanTerkaitSerializer(serializers.ModelSerializer):

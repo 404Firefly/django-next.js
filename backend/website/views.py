@@ -67,6 +67,13 @@ class LayananListView(generics.ListAPIView):
     search_fields = ["nama", "ringkasan", "deskripsi"]
     ordering_fields = ["nama", "urutan"]
 
+class LayananDetailView(generics.RetrieveAPIView):
+    serializer_class = LayananSerializer
+    permission_classes = [IsStaffOrReadOnly]
+    lookup_field = "slug"
+
+    def get_queryset(self):
+        return Layanan.objects.all()
 
 # API BERITA
 class BeritaListView(generics.ListAPIView):

@@ -4,54 +4,54 @@ from . import admin_views
 
 from . import views
 
-admin_router = DefaultRouter()
+kelola_router = DefaultRouter()
 
-admin_router.register(
+kelola_router.register(
     "pengurus",
     admin_views.PengurusAdminViewSet,
-    basename="admin-pengurus",
+    basename="kelola-pengurus",
 )
-admin_router.register(
+kelola_router.register(
     "layanan",
     admin_views.LayananAdminViewSet,
-    basename="admin-layanan",
+    basename="kelola-layanan",
 )
-admin_router.register(
+kelola_router.register(
     "berita",
     admin_views.BeritaAdminViewSet,
-    basename="admin-berita",
+    basename="kelola-berita",
 )
-admin_router.register(
+kelola_router.register(
     "agenda",
     admin_views.AgendaAdminViewSet,
-    basename="admin-agenda",
+    basename="kelola-agenda",
 )
-admin_router.register(
+kelola_router.register(
     "pesan",
     admin_views.PesanMasukAdminViewSet,
-    basename="admin-pesan",
+    basename="kelola-pesan",
 )
-admin_router.register(
+kelola_router.register(
     "tautan",
     admin_views.TautanTerkaitAdminViewSet,
-    basename="admin-tautan",
+    basename="kelola-tautan",
 )
-admin_router.register(
+kelola_router.register(
     "formulir",
     admin_views.FormulirAdminViewSet,
-    basename="admin-formulir",
+    basename="kelola-formulir",
 )
 
 urlpatterns = [
     # API khusus administrator
     path(
-        "admin/profil/",
+        "kelola/profil/",
         admin_views.ProfilAdminView.as_view(),
-        name="admin-profil",
+        name="kelola-profil",
     ),
     path(
-        "admin/",
-        include(admin_router.urls),
+        "kelola/",
+        include(kelola_router.urls),
     ),
     
     # Profil sekolah
@@ -73,6 +73,12 @@ urlpatterns = [
         "layanan/",
         views.LayananListView.as_view(),
         name="layanan",
+    ),
+
+    path(
+        "layanan/<slug:slug>/",
+        views.LayananDetailView.as_view(),
+        name="layanan-detail",
     ),
 
     # Berita
