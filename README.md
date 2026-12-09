@@ -1,4 +1,4 @@
-# Tugas 2 — Website PRM/AUM dengan Django REST Framework dan Next.js/Vite
+# Tugas 2 — Website TK Aisyiyah dengan Django REST Framework dan Next.js/Vite
 
 **Mata kuliah:** Pemrograman Web berbasis Framework (TIF1336)
 **Jenis:** kelompok baru, **1–2 mahasiswa** · **Tenggat:** pekan ke-14, **29 Desember 2026** · **Presentasi:** di kelas, pekan ke-14 · **Pengumpulan:** Google Classroom
