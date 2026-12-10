@@ -1,0 +1,119 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { PageIntro, ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
+import { apiGet, listItems, messageFromError } from "@/lib/api";
+import type { ListResponse, Pengurus, Profil } from "@/lib/types";
+
+export default function ProfilePageClient() {
+  const [profile, setProfile] = useState<Profil | null>(null);
+  const [leaders, setLeaders] = useState<Pengurus[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      apiGet<Profil>("profil/"),
+      apiGet<ListResponse<Pengurus>>("pengurus/"),
+    ])
+      .then(([nextProfile, nextLeaders]) => {
+        if (!active) return;
+        setProfile(nextProfile);
+        setLeaders(listItems(nextLeaders));
+      })
+      .catch((reason: unknown) => {
+        if (active) setError(messageFromError(reason));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const missions = profile?.misi.split(/\r?\n/).map((item) => item.trim()).filter(Boolean) ?? [];
+  const stats = profile
+    ? [
+        [profile.statistik_1_label, profile.statistik_1_nilai],
+        [profile.statistik_2_label, profile.statistik_2_nilai],
+        [profile.statistik_3_label, profile.statistik_3_nilai],
+      ].filter(([label, value]) => label || value)
+    : [];
+
+  return (
+    <div className="page-container">
+      <PageIntro
+        eyebrow="Tentang organisasi"
+        title={profile?.nama || "Profil organisasi"}
+        description={profile?.tagline || "Informasi profil dan kegiatan organisasi."}
+      />
+      <ContentFeedback loading={loading} error={error} />
+      {profile ? (
+        <>
+          {profile.gambar_utama ? (
+            <RemoteImage
+              src={profile.gambar_utama}
+              alt={`Gambar utama ${profile.nama}`}
+              className="profile-image"
+            />
+          ) : null}
+          <section className="page-section">
+            <h2>Tentang kami</h2>
+            <p className="prose-copy">{profile.tentang || "Informasi belum tersedia."}</p>
+          </section>
+          {profile.sejarah ? (
+            <section className="page-section">
+              <h2>Sejarah</h2>
+              <p className="prose-copy">{profile.sejarah}</p>
+            </section>
+          ) : null}
+          {profile.visi ? (
+            <section className="page-section">
+              <h2>Visi</h2>
+              <p className="prose-copy">{profile.visi}</p>
+            </section>
+          ) : null}
+          {missions.length ? (
+            <section className="page-section">
+              <h2>Misi</h2>
+              <ol className="prose-copy">
+                {missions.map((mission, index) => <li key={`${index}-${mission}`}>{mission}</li>)}
+              </ol>
+            </section>
+          ) : null}
+          {stats.length ? (
+            <section className="profile-stats" aria-label="Angka penting organisasi">
+              {stats.map(([label, value], index) => (
+                <div className="profile-stat" key={`${label}-${index}`}>
+                  <strong>{value || "—"}</strong>
+                  <span>{label || "Informasi"}</span>
+                </div>
+              ))}
+            </section>
+          ) : null}
+          <section className="page-section">
+            <h2>Pengurus</h2>
+            {leaders.length ? (
+              <div className="leaders-grid">
+                {leaders.map((leader) => (
+                  <article className="leader-card" key={leader.id}>
+                    <RemoteImage src={leader.foto} alt={`Foto ${leader.nama}`} className="card-image" />
+                    <div className="leader-copy">
+                      <h3>{leader.nama}</h3>
+                      <p>{leader.jabatan}</p>
+                      {leader.periode ? <p>Periode {leader.periode}</p> : null}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <EmptyState title="Belum ada data pengurus yang dipublikasikan." />
+            )}
+          </section>
+        </>
+      ) : null}
+    </div>
+  );
+}

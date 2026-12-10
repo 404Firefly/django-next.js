@@ -1,0 +1,71 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AgendaItem } from "@/components/content-cards";
+import { ContentFeedback, EmptyState, PageIntro } from "@/components/ui";
+import { apiGet, listItems, messageFromError } from "@/lib/api";
+import type { Agenda, ListResponse } from "@/lib/types";
+
+export default function AgendaPageClient() {
+  const [upcoming, setUpcoming] = useState<Agenda[]>([]);
+  const [completed, setCompleted] = useState<Agenda[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([
+      apiGet<ListResponse<Agenda>>("agenda/?waktu=akan-datang"),
+      apiGet<ListResponse<Agenda>>("agenda/?waktu=selesai"),
+    ])
+      .then(([nextUpcoming, nextCompleted]) => {
+        if (!active) return;
+        setUpcoming(listItems(nextUpcoming));
+        setCompleted(listItems(nextCompleted));
+      })
+      .catch((reason: unknown) => {
+        if (active) setError(messageFromError(reason));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <div className="page-container">
+      <PageIntro
+        eyebrow="Jadwal kegiatan"
+        title="Agenda"
+        description="Agenda yang akan datang dan kegiatan yang telah berlangsung."
+      />
+      <ContentFeedback loading={loading} error={error} />
+      {!loading && !error ? (
+        <div className="agenda-groups">
+          <section>
+            <h2>Yang akan datang</h2>
+            {upcoming.length ? (
+              <div className="agenda-list">
+                {upcoming.map((agenda) => <AgendaItem agenda={agenda} key={agenda.id} />)}
+              </div>
+            ) : (
+              <EmptyState title="Belum ada agenda mendatang." />
+            )}
+          </section>
+          <section>
+            <h2>Sudah terlaksana</h2>
+            {completed.length ? (
+              <div className="agenda-list">
+                {completed.map((agenda) => <AgendaItem agenda={agenda} key={agenda.id} />)}
+              </div>
+            ) : (
+              <EmptyState title="Belum ada agenda terdahulu." />
+            )}
+          </section>
+        </div>
+      ) : null}
+    </div>
+  );
+}
