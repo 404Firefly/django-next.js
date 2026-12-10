@@ -1,11 +1,33 @@
 from datetime import timedelta
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from PIL import Image
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
+from django.core.exceptions import ValidationError as DjangoValidationError
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
 
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import Berita, Formulir, PesanMasuk
+from .models import (
+    Berita,
+    Formulir,
+    Layanan,
+    Pengurus,
+    PesanMasuk,
+    Profil,
+)
+from .validators import (
+    MAX_IMAGE_UPLOAD_SIZE,
+    validate_image_size,
+)
 
 
 User = get_user_model()
@@ -33,7 +55,35 @@ class PublicAPITest(APITestCase):
                     msg=f"Endpoint {endpoint} gagal diakses.",
                 )
                 
+    def test_profile_endpoint_returns_one_object(self):
+        response = self.client.get("/api/profil/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["nama"], "Organisasi Uji")
+
+    def test_public_service_detail_uses_slug(self):
+        service = Layanan.objects.get(nama="Program sekolah")
+
+        response = self.client.get(f"/api/layanan/{service.slug}/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["slug"], service.slug)
+
+    def test_public_news_detail_uses_slug(self):
+        article = Berita.objects.get(judul="Kegiatan Sekolah")
+
+        response = self.client.get(f"/api/berita/{article.slug}/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["slug"], article.slug)
+
     def setUp(self):
+        Profil.objects.create(
+            nama="Organisasi Uji",
+            nama_singkat="OU",
+        )
+        Layanan.objects.create(nama="Program sekolah")
+
         # Membuat berita terbit dan draf untuk pengujian.
         Berita.objects.create(
             judul="Kegiatan Sekolah",
@@ -229,10 +279,12 @@ class PublicAPITest(APITestCase):
 
 
 class AdminAPITest(APITestCase):
+    admin_password = "password-test-123"
+
     def setUp(self):
         self.admin = User.objects.create_user(
             username="admin_test",
-            password="password-test-123",
+            password=self.admin_password,
             is_staff=True,
         )
 
@@ -254,8 +306,27 @@ class AdminAPITest(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-    def test_admin_can_create_news(self):
+    def test_admin_profile_endpoint_returns_404_when_profile_is_missing(self):
         self.client.force_authenticate(user=self.admin)
+
+        response = self.client.get("/api/kelola/profil/")
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_admin_can_create_news(self):
+        token_response = self.client.post(
+            "/api/auth/token/",
+            {
+                "username": "admin_test",
+                "password": self.admin_password,
+            },
+            format="json",
+        )
+
+        self.assertEqual(token_response.status_code, status.HTTP_200_OK)
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {token_response.data['access']}"
+        )
 
         payload = {
             "judul": "Berita Baru",
@@ -372,3 +443,163 @@ class AdminAPITest(APITestCase):
         self.assertTrue(
             PesanMasuk.objects.filter(id=pesan.id).exists()
         )
+
+    def test_non_staff_jwt_cannot_access_admin_api(self):
+        User.objects.create_user(
+            username="user_jwt_test",
+            password=self.admin_password,
+            is_staff=False,
+        )
+        token_response = self.client.post(
+            "/api/auth/token/",
+            {
+                "username": "user_jwt_test",
+                "password": self.admin_password,
+            },
+            format="json",
+        )
+
+        self.assertEqual(token_response.status_code, status.HTTP_200_OK)
+        self.client.credentials(
+            HTTP_AUTHORIZATION=f"Bearer {token_response.data['access']}"
+        )
+
+        response = self.client.get("/api/kelola/berita/")
+
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+
+class SeedDataCommandTest(APITestCase):
+    def test_seed_command_refuses_unverified_example_data(self):
+        with self.assertRaises(CommandError):
+            call_command("seed_data")
+
+        self.assertEqual(Profil.objects.count(), 0)
+
+
+class LoginThrottleTest(APITestCase):
+    def test_anonymous_login_attempts_are_throttled(self):
+        cache.clear()
+        self.addCleanup(cache.clear)
+
+        for _ in range(5):
+            response = self.client.post(
+                "/api/auth/token/",
+                {"username": "unknown", "password": "invalid"},
+                format="json",
+            )
+            self.assertNotEqual(
+                response.status_code,
+                status.HTTP_429_TOO_MANY_REQUESTS,
+            )
+
+        response = self.client.post(
+            "/api/auth/token/",
+            {"username": "unknown", "password": "invalid"},
+            format="json",
+        )
+
+        self.assertEqual(
+            response.status_code,
+            status.HTTP_429_TOO_MANY_REQUESTS,
+        )
+
+
+class ImageValidationTest(SimpleTestCase):
+    def test_image_upload_size_is_limited_to_four_megabytes(self):
+        oversized_file = SimpleUploadedFile(
+            "large.png",
+            b"x" * (MAX_IMAGE_UPLOAD_SIZE + 1),
+            content_type="image/png",
+        )
+
+        with self.assertRaises(DjangoValidationError):
+            validate_image_size(oversized_file)
+
+    def test_size_validator_is_attached_to_every_image_field(self):
+        image_fields = (
+            (Profil, "gambar_utama"),
+            (Layanan, "gambar"),
+            (Berita, "gambar_sampul"),
+            (Pengurus, "foto"),
+        )
+
+        for model, field_name in image_fields:
+            with self.subTest(model=model.__name__, field=field_name):
+                validators = model._meta.get_field(field_name).validators
+                self.assertIn(validate_image_size, validators)
+
+
+class ImageLifecycleTest(APITestCase):
+    def setUp(self):
+        self.media_directory = TemporaryDirectory()
+        self.override_media = override_settings(
+            MEDIA_ROOT=self.media_directory.name,
+        )
+        self.override_media.enable()
+        self.addCleanup(self.override_media.disable)
+        self.addCleanup(self.media_directory.cleanup)
+
+    @staticmethod
+    def image_upload(name):
+        image_buffer = BytesIO()
+        Image.new("RGB", (1, 1), color="red").save(
+            image_buffer,
+            format="PNG",
+        )
+        return SimpleUploadedFile(
+            name,
+            image_buffer.getvalue(),
+            content_type="image/png",
+        )
+
+    def test_replacing_image_removes_old_file_after_commit(self):
+        profile = Profil.objects.create(nama="Organisasi Uji")
+        profile.gambar_utama.save(
+            "first.png",
+            self.image_upload("first.png"),
+            save=True,
+        )
+        old_path = profile.gambar_utama.path
+
+        with self.captureOnCommitCallbacks(execute=True):
+            profile.gambar_utama.save(
+                "second.png",
+                self.image_upload("second.png"),
+                save=True,
+            )
+
+        self.assertFalse(Path(old_path).exists())
+        self.assertTrue(Path(profile.gambar_utama.path).exists())
+
+    def test_deleting_record_removes_unreferenced_image_after_commit(self):
+        profile = Profil.objects.create(nama="Organisasi Uji")
+        profile.gambar_utama.save(
+            "profile.png",
+            self.image_upload("profile.png"),
+            save=True,
+        )
+        image_path = profile.gambar_utama.path
+
+        with self.captureOnCommitCallbacks(execute=True):
+            profile.delete()
+
+        self.assertFalse(Path(image_path).exists())
+
+    def test_shared_image_is_kept_while_another_record_references_it(self):
+        profile = Profil.objects.create(nama="Organisasi Uji")
+        profile.gambar_utama.save(
+            "shared.png",
+            self.image_upload("shared.png"),
+            save=True,
+        )
+        image_path = profile.gambar_utama.path
+        Layanan.objects.create(
+            nama="Layanan Uji",
+            gambar=profile.gambar_utama.name,
+        )
+
+        with self.captureOnCommitCallbacks(execute=True):
+            profile.delete()
+
+        self.assertTrue(Path(image_path).exists())

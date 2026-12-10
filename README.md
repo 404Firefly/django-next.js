@@ -379,3 +379,61 @@ Untuk bonus domain resmi: domain harus **didaftarkan atas nama PRM/AUM** (bukan 
 - Django di Cloud Run: https://cloud.google.com/python/django/run
 - Django di AWS Elastic Beanstalk: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-django.html
 - PANDI (pengelola domain .id): https://pandi.id/
+
+## Implementasi frontend Next.js
+
+Frontend saat ini berada di `frontend/` dan menggunakan Next.js App Router, React, TypeScript, dan Tailwind CSS. Data ditampilkan hanya dari REST API Django; direktori ini tidak menyimpan atau membuat data konten pengganti.
+
+### Menjalankan secara lokal
+
+Jalankan backend dan frontend di terminal terpisah.
+
+Terminal backend:
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+uv run --env-file .env python manage.py migrate
+uv run --env-file .env python manage.py runserver
+```
+
+Terminal frontend:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.local
+npm ci
+npm run dev
+```
+
+Frontend tersedia di `http://localhost:3000`. Variabel `NEXT_PUBLIC_API_URL` di `frontend/.env.local` harus menunjuk ke base API, misalnya `http://127.0.0.1:8000/api`. Untuk origin frontend selain `http://localhost:3000`, sesuaikan `CORS_ALLOWED_ORIGINS` di konfigurasi backend.
+
+> **Data awal:** `backend/website/management/commands/seed_data.py` saat ini menolak membuat data contoh. Isi profil, layanan, pengurus, berita, agenda, dan tautan melalui Django Admin/API menggunakan informasi riil yang telah diverifikasi. Command seed riil dan media belum dapat diselesaikan sebelum sumber data serta izin gambar tersedia.
+
+### Halaman dan endpoint frontend
+
+| Halaman | Endpoint DRF |
+|---|---|
+| `/` | `profil/`, `layanan/`, `berita/`, `agenda/?waktu=akan-datang` |
+| `/profil` | `profil/`, `pengurus/` |
+| `/layanan`, `/layanan/[slug]` | `layanan/`, `layanan/{slug}/` |
+| `/berita`, `/berita/[slug]` | `berita/?page=&search=` (URL memakai `q`, diteruskan ke API sebagai `search`), `berita/{slug}/` |
+| `/agenda` | `agenda/?waktu=akan-datang`, `agenda/?waktu=selesai` |
+| `/kontak` | `profil/`, `POST pesan/` |
+| `/masuk` | `POST auth/token/` |
+| `/kelola` | `kelola/berita/`, `kelola/pesan/`, `kelola/pesan/{id}/tandai_dibaca/` |
+
+Dashboard mengirim perubahan berita sebagai `multipart/form-data` ke endpoint kelola berita, sehingga upload gambar ditangani backend.
+
+### Penyimpanan token
+
+JWT disimpan di `sessionStorage` (berlaku untuk tab browser saat ini), bukan cookie atau `localStorage`. Script yang berhasil menjalankan XSS pada origin yang sama dapat membaca token; gunakan HTTPS, validasi input, dan hindari memasukkan HTML tak tepercaya. Saat access token kedaluwarsa, frontend mencoba memperbaruinya melalui `POST /api/auth/token/refresh/`. Jika refresh token juga tidak valid/kedaluwarsa, token dihapus dan pengurus diarahkan kembali ke `/masuk`.
+
+Build dan pemeriksaan frontend:
+
+```powershell
+cd frontend
+npm run lint
+npx tsc --noEmit
+npm run build
+```

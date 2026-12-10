@@ -5,6 +5,43 @@ from . import admin_views
 from . import views
 
 kelola_router = DefaultRouter()
+public_router = DefaultRouter()
+
+public_router.register(
+    "pengurus",
+    views.PengurusViewSet,
+    basename="pengurus",
+)
+public_router.register(
+    "layanan",
+    views.LayananViewSet,
+    basename="layanan",
+)
+public_router.register(
+    "berita",
+    views.BeritaViewSet,
+    basename="berita",
+)
+public_router.register(
+    "agenda",
+    views.AgendaViewSet,
+    basename="agenda",
+)
+public_router.register(
+    "pesan",
+    views.PesanMasukCreateViewSet,
+    basename="pesan",
+)
+public_router.register(
+    "tautan",
+    views.TautanTerkaitViewSet,
+    basename="tautan",
+)
+public_router.register(
+    "formulir",
+    views.FormulirViewSet,
+    basename="formulir",
+)
 
 kelola_router.register(
     "pengurus",
@@ -43,6 +80,13 @@ kelola_router.register(
 )
 
 urlpatterns = [
+    path(
+        "profil/",
+        views.ProfilView.as_view(),
+        name="profil",
+    ),
+    path("", include(public_router.urls)),
+
     # API khusus administrator
     path(
         "kelola/profil/",
@@ -52,72 +96,5 @@ urlpatterns = [
     path(
         "kelola/",
         include(kelola_router.urls),
-    ),
-    
-    # Profil sekolah
-    path(
-        "profil/",
-        views.ProfilView.as_view(),
-        name="profil",
-    ),
-
-    # Pengurus
-    path(
-        "pengurus/",
-        views.PengurusListView.as_view(),
-        name="pengurus",
-    ),
-
-    # Layanan dan program
-    path(
-        "layanan/",
-        views.LayananListView.as_view(),
-        name="layanan",
-    ),
-
-    path(
-        "layanan/<slug:slug>/",
-        views.LayananDetailView.as_view(),
-        name="layanan-detail",
-    ),
-
-    # Berita
-    path(
-        "berita/",
-        views.BeritaListView.as_view(),
-        name="berita",
-    ),
-    path(
-        "berita/<slug:slug>/",
-        views.BeritaDetailView.as_view(),
-        name="berita-detail",
-    ),
-
-    # Agenda
-    path(
-        "agenda/",
-        views.AgendaListView.as_view(),
-        name="agenda",
-    ),
-
-    # Pesan masuk
-    path(
-        "pesan/",
-        views.PesanMasukCreateView.as_view(),
-        name="pesan",
-    ),
-
-    # Tautan terkait
-    path(
-        "tautan/",
-        views.TautanTerkaitListView.as_view(),
-        name="tautan",
-    ),
-
-    # Formulir Google Form
-    path(
-        "formulir/",
-        views.FormulirListView.as_view(),
-        name="formulir",
     ),
 ]

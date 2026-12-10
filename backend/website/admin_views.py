@@ -8,6 +8,7 @@ from rest_framework.parsers import (
     FormParser,
     MultiPartParser,
 )
+from django.shortcuts import get_object_or_404
 
 from .models import (
     Profil,
@@ -36,12 +37,13 @@ class ProfilAdminView(generics.RetrieveUpdateAPIView):
     serializer_class = ProfilSerializer
     permission_classes = [IsAdminUser]
     parser_classes = [
-    JSONParser,
-    FormParser,
-    MultiPartParser,]
+        JSONParser,
+        FormParser,
+        MultiPartParser,
+    ]
 
     def get_object(self):
-        return Profil.objects.first()
+        return get_object_or_404(Profil.objects.all().order_by("pk"))
 
 class PengurusAdminViewSet(viewsets.ModelViewSet):
     queryset = Pengurus.objects.all()

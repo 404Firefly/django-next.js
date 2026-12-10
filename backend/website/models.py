@@ -2,6 +2,8 @@ from django.db import models
 from django.utils.text import slugify
 from django.utils import timezone
 
+from .validators import validate_image_size
+
 
 class Profil(models.Model):
     class Jenis(models.TextChoices):
@@ -44,6 +46,7 @@ class Profil(models.Model):
         upload_to="profil/",
         blank=True,
         null=True,
+        validators=[validate_image_size],
     )
     statistik_1_label = models.CharField(max_length=100, blank=True)
     statistik_1_nilai = models.CharField(max_length=50, blank=True)
@@ -68,6 +71,7 @@ class Pengurus(models.Model):
         upload_to="pengurus/",
         blank=True,
         null=True,
+        validators=[validate_image_size],
     )
     urutan = models.PositiveIntegerField(default=0)
 
@@ -89,6 +93,7 @@ class Layanan(models.Model):
         upload_to="layanan/",
         blank=True,
         null=True,
+        validators=[validate_image_size],
     )
     urutan = models.PositiveIntegerField(default=0)
 
@@ -144,6 +149,7 @@ class Berita(models.Model):
         upload_to="berita/",
         blank=True,
         null=True,
+        validators=[validate_image_size],
     )
     tanggal_terbit = models.DateTimeField()
     status = models.CharField(

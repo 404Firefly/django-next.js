@@ -1,11 +1,13 @@
+from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import generics
+from django.shortcuts import get_object_or_404
+from rest_framework import generics, mixins, viewsets
 from rest_framework.filters import OrderingFilter, SearchFilter
 from rest_framework.permissions import AllowAny
 from rest_framework.throttling import AnonRateThrottle
+
 from .permissions import IsStaffOrReadOnly
 from .pagination import BeritaPagination
-from django.utils import timezone
 
 from .models import (
     Profil,
@@ -32,52 +34,50 @@ from .serializers import (
 
 # API PROFIL
 class ProfilView(generics.RetrieveAPIView):
+    queryset = Profil.objects.all()
     serializer_class = ProfilSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
 
     def get_object(self):
-        return Profil.objects.first()
+        return get_object_or_404(self.get_queryset().order_by("pk"))
 
 
 # API PENGURUS
-class PengurusListView(generics.ListAPIView):
+class PengurusViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Pengurus.objects.all()
     serializer_class = PengurusSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
     filter_backends = [
-    DjangoFilterBackend,
-    SearchFilter,
-    OrderingFilter,
-]
+        DjangoFilterBackend,
+        SearchFilter,
+        OrderingFilter,
+    ]
     search_fields = ["nama", "jabatan"]
     filterset_fields = ["periode"]
     ordering_fields = ["nama", "urutan"]
 
 
 # API LAYANAN
-class LayananListView(generics.ListAPIView):
+class LayananViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Layanan.objects.all()
     serializer_class = LayananSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
+    lookup_field = "slug"
     filter_backends = [
-    DjangoFilterBackend,
-    SearchFilter,
-    OrderingFilter,
-]
+        DjangoFilterBackend,
+        SearchFilter,
+        OrderingFilter,
+    ]
     search_fields = ["nama", "ringkasan", "deskripsi"]
     ordering_fields = ["nama", "urutan"]
 
-class LayananDetailView(generics.RetrieveAPIView):
-    serializer_class = LayananSerializer
-    permission_classes = [IsStaffOrReadOnly]
-    lookup_field = "slug"
-
-    def get_queryset(self):
-        return Layanan.objects.all()
-
 # API BERITA
-class BeritaListView(generics.ListAPIView):
+class BeritaViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = BeritaSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
     pagination_class = BeritaPagination
 
@@ -90,21 +90,16 @@ class BeritaListView(generics.ListAPIView):
     search_fields = ["judul", "ringkasan", "isi"]
     filterset_fields = ["status"]
     ordering_fields = ["judul", "tanggal_terbit"]
-
-    def get_queryset(self):
-        return Berita.objects.terbit()
-
-class BeritaDetailView(generics.RetrieveAPIView):
-    serializer_class = BeritaSerializer
-    permission_classes = [IsStaffOrReadOnly]
     lookup_field = "slug"
 
     def get_queryset(self):
         return Berita.objects.terbit()
 
+
 # API AGENDA
-class AgendaListView(generics.ListAPIView):
+class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AgendaSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
 
     filter_backends = [
@@ -135,31 +130,37 @@ class AgendaListView(generics.ListAPIView):
         return queryset
 
 # API PESAN MASUK
-class PesanMasukCreateView(generics.CreateAPIView):
+class PesanMasukCreateViewSet(
+    mixins.CreateModelMixin,
+    viewsets.GenericViewSet,
+):
     serializer_class = PesanMasukSerializer
+    authentication_classes = []
     permission_classes = [AllowAny]
     throttle_classes = [AnonRateThrottle]
 
 
 # API TAUTAN TERKAIT
-class TautanTerkaitListView(generics.ListAPIView):
+class TautanTerkaitViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = TautanTerkait.objects.all()
     serializer_class = TautanTerkaitSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
 
 
 # API FORMULIR GOOGLE FORM
-class FormulirListView(generics.ListAPIView):
+class FormulirViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Formulir.objects.filter(
         status=Formulir.Status.AKTIF
     )
     serializer_class = FormulirSerializer
+    authentication_classes = []
     permission_classes = [IsStaffOrReadOnly]
     filter_backends = [
-    DjangoFilterBackend,
-    SearchFilter,
-    OrderingFilter,
-]
+        DjangoFilterBackend,
+        SearchFilter,
+        OrderingFilter,
+    ]
     search_fields = ["judul", "deskripsi"]
     ordering_fields = ["judul", "urutan"]
 

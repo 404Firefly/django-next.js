@@ -11,6 +11,11 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
     TokenVerifyView,
 )
+from website.throttles import LoginRateThrottle
+
+
+class RateLimitedTokenObtainPairView(TokenObtainPairView):
+    throttle_classes = [LoginRateThrottle]
 
 
 urlpatterns = [
@@ -22,7 +27,7 @@ urlpatterns = [
     # JWT Authentication
     path(
         "api/auth/token/",
-        TokenObtainPairView.as_view(),
+        RateLimitedTokenObtainPairView.as_view(),
         name="token_obtain_pair",
     ),
     path(
