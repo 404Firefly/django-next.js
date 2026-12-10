@@ -77,6 +77,16 @@ export interface TautanTerkait {
   urutan: number;
 }
 
+export interface Formulir {
+  id: number;
+  judul: string;
+  deskripsi: string;
+  url: string;
+  status: "ACTIVE" | "INACTIVE";
+  urutan: number;
+  dibuat_pada: string;
+}
+
 export interface Paginated<T> {
   count: number;
   next: string | null;

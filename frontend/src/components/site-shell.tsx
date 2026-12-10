@@ -11,6 +11,7 @@ const navigation = [
   { href: "/", label: "Beranda" },
   { href: "/profil", label: "Profil" },
   { href: "/layanan", label: "Layanan" },
+  { href: "/ppdb", label: "PPDB" },
   { href: "/berita", label: "Berita" },
   { href: "/agenda", label: "Agenda" },
   { href: "/kontak", label: "Kontak" },

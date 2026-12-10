@@ -417,6 +417,7 @@ Frontend tersedia di `http://localhost:3000`. Variabel `NEXT_PUBLIC_API_URL` di 
 | `/` | `profil/`, `layanan/`, `berita/`, `agenda/?waktu=akan-datang` |
 | `/profil` | `profil/`, `pengurus/` |
 | `/layanan`, `/layanan/[slug]` | `layanan/`, `layanan/{slug}/` |
+| `/ppdb` | `formulir/?search=PPDB` (hanya tautan PPDB aktif; pendaftaran diisi melalui formulir eksternal) |
 | `/berita`, `/berita/[slug]` | `berita/?page=&search=` (URL memakai `q`, diteruskan ke API sebagai `search`), `berita/{slug}/` |
 | `/agenda` | `agenda/?waktu=akan-datang`, `agenda/?waktu=selesai` |
 | `/kontak` | `profil/`, `POST pesan/` |
