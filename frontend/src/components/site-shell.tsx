@@ -1,5 +1,8 @@
 "use client";
 
+import shellStyles from "@/components/site-shell.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -46,16 +49,16 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link className="brand" href="/" aria-label={`${name}, beranda`}>
+    <header className={shellStyles["site-header"]}>
+      <div className={shellStyles["header-inner"]}>
+        <Link className={shellStyles["brand"]} href="/" aria-label={`${name}, beranda`}>
           <Image
             src="/muhammadiyah.svg"
             alt="Logo Muhammadiyah"
             width={48}
             height={48}
           />
-          <span className="brand-copy" title={profileError ?? undefined}>
+          <span className={shellStyles["brand-copy"]} title={profileError ?? undefined}>
             <strong>{name}</strong>
             <small>
               {profileLoading
@@ -67,7 +70,7 @@ export function SiteHeader() {
           </span>
         </Link>
         <button
-          className="menu-toggle"
+          className={shellStyles["menu-toggle"]}
           type="button"
           aria-expanded={menuOpen}
           aria-controls="primary-navigation"
@@ -79,7 +82,7 @@ export function SiteHeader() {
           <span />
         </button>
         <nav
-          className={`primary-navigation${menuOpen ? " is-open" : ""}`}
+          className={`${shellStyles["primary-navigation"]}${menuOpen ? ` ${shellStyles["is-open"]}` : ""}`}
           id="primary-navigation"
           aria-label="Navigasi utama"
         >
@@ -90,7 +93,7 @@ export function SiteHeader() {
                 : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
-                className={active ? "nav-link is-active" : "nav-link"}
+                className={`${shellStyles["nav-link"]}${active ? ` ${shellStyles["is-active"]}` : ""}`}
                 href={item.href}
                 key={item.href}
                 aria-current={active ? "page" : undefined}
@@ -100,7 +103,7 @@ export function SiteHeader() {
               </Link>
             );
           })}
-          <Link className="nav-login" href="/masuk" onClick={() => setMenuOpen(false)}>
+          <Link className={shellStyles["nav-login"]} href="/masuk" onClick={() => setMenuOpen(false)}>
             Masuk pengurus <span aria-hidden="true">↗</span>
           </Link>
         </nav>
@@ -138,10 +141,10 @@ export function SiteFooter() {
   }, []);
 
   return (
-    <footer className="site-footer">
-      <div className="footer-main">
-        <div className="footer-identity">
-          <p className="eyebrow">Informasi organisasi</p>
+    <footer className={shellStyles["site-footer"]}>
+      <div className={shellStyles["footer-main"]}>
+        <div className={shellStyles["footer-identity"]}>
+          <p className={`${uiStyles["eyebrow"]} ${shellStyles["footer-eyebrow"]}`}>Informasi organisasi</p>
           <h2>{profile?.nama_singkat || profile?.nama || "Organisasi"}</h2>
           {profile?.alamat ? <p>{profile.alamat}</p> : null}
           {profile?.telepon ? <p>Telepon: {profile.telepon}</p> : null}
@@ -150,10 +153,10 @@ export function SiteFooter() {
               Email: <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </p>
           ) : null}
-          {error ? <p className="footer-note">Kontak belum dapat dimuat: {error}</p> : null}
+          {error ? <p className={shellStyles["footer-note"]}>Kontak belum dapat dimuat: {error}</p> : null}
         </div>
-        <div className="footer-links">
-          <p className="eyebrow">Tautan terkait</p>
+        <div className={shellStyles["footer-links"]}>
+          <p className={`${uiStyles["eyebrow"]} ${shellStyles["footer-eyebrow"]}`}>Tautan terkait</p>
           {links.length ? (
             <ul>
               {links.map((link) => (
@@ -175,7 +178,7 @@ export function SiteFooter() {
           )}
         </div>
       </div>
-      <div className="footer-bottom">
+      <div className={shellStyles["footer-bottom"]}>
         <p>
           Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework,
           bukan website resmi organisasi.
@@ -200,7 +203,7 @@ export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main className="site-main">{children}</main>
+      <main className={shellStyles["site-main"]}>{children}</main>
       <SiteFooter />
     </>
   );

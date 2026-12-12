@@ -1,3 +1,5 @@
+import cardStyles from "@/components/content-cards.module.css";
+import uiStyles from "@/components/ui.module.css";
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import type { Agenda, Berita, Layanan } from "@/lib/types";
@@ -5,17 +7,17 @@ import { RemoteImage } from "@/components/ui";
 
 export function ServiceCard({ service }: { service: Layanan }) {
   return (
-    <article className="content-card service-card">
-      <Link href={`/layanan/${service.slug}`} className="card-image-link">
-        <RemoteImage src={service.gambar} alt={service.nama} className="card-image" />
+    <article className={cardStyles["content-card"]}>
+      <Link href={`/layanan/${service.slug}`} className={cardStyles["card-image-link"]}>
+        <RemoteImage src={service.gambar} alt={service.nama} className={cardStyles["card-image"]} />
       </Link>
-      <div className="card-body">
-        <p className="card-kicker">Layanan / Program</p>
+      <div className={cardStyles["card-body"]}>
+        <p className={cardStyles["card-kicker"]}>Layanan / Program</p>
         <h3>
           <Link href={`/layanan/${service.slug}`}>{service.nama}</Link>
         </h3>
         {service.ringkasan ? <p>{service.ringkasan}</p> : null}
-        <Link className="text-link" href={`/layanan/${service.slug}`}>
+        <Link className={uiStyles["text-link"]} href={`/layanan/${service.slug}`}>
           Selengkapnya <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -25,17 +27,17 @@ export function ServiceCard({ service }: { service: Layanan }) {
 
 export function NewsCard({ article }: { article: Berita }) {
   return (
-    <article className="content-card news-card">
-      <Link href={`/berita/${article.slug}`} className="card-image-link">
-        <RemoteImage src={article.gambar_sampul} alt={article.judul} className="card-image" />
+    <article className={cardStyles["content-card"]}>
+      <Link href={`/berita/${article.slug}`} className={cardStyles["card-image-link"]}>
+        <RemoteImage src={article.gambar_sampul} alt={article.judul} className={cardStyles["card-image"]} />
       </Link>
-      <div className="card-body">
-        <p className="card-kicker">{formatDate(article.tanggal_terbit)}</p>
+      <div className={cardStyles["card-body"]}>
+        <p className={cardStyles["card-kicker"]}>{formatDate(article.tanggal_terbit)}</p>
         <h3>
           <Link href={`/berita/${article.slug}`}>{article.judul}</Link>
         </h3>
         {article.ringkasan ? <p>{article.ringkasan}</p> : null}
-        <Link className="text-link" href={`/berita/${article.slug}`}>
+        <Link className={uiStyles["text-link"]} href={`/berita/${article.slug}`}>
           Baca berita <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -45,12 +47,12 @@ export function NewsCard({ article }: { article: Berita }) {
 
 export function AgendaItem({ agenda }: { agenda: Agenda }) {
   return (
-    <article className="agenda-item">
-      <div className="agenda-date">
+    <article className={cardStyles["agenda-item"]}>
+      <div className={cardStyles["agenda-date"]}>
         <span>{formatDate(agenda.waktu_mulai, { day: "numeric" })}</span>
         <small>{formatDate(agenda.waktu_mulai, { month: "short", year: "numeric" })}</small>
       </div>
-      <div className="agenda-copy">
+      <div className={cardStyles["agenda-copy"]}>
         <h3>{agenda.nama_kegiatan}</h3>
         <p>{formatDate(agenda.waktu_mulai, { hour: "2-digit", minute: "2-digit" })}</p>
         {agenda.tempat ? <p>{agenda.tempat}</p> : null}

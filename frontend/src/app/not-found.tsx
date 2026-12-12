@@ -1,3 +1,4 @@
+import uiStyles from "@/components/ui.module.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -8,11 +9,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="not-found">
+    <div className={uiStyles["not-found"]}>
       <strong>404</strong>
       <h1>Halaman tidak ditemukan</h1>
       <p>Alamat yang Anda buka tidak tersedia.</p>
-      <Link className="back-link" href="/">Kembali ke beranda →</Link>
+      <Link className={uiStyles["back-link"]} href="/">Kembali ke beranda →</Link>
     </div>
   );
 }

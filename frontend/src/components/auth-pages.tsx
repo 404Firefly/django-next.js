@@ -1,5 +1,8 @@
 "use client";
 
+import authStyles from "@/components/auth-pages.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiPost, messageFromError } from "@/lib/api";
@@ -28,29 +31,29 @@ export function LoginForm() {
   }
 
   return (
-    <div className="login-wrap">
-      <section className="login-card">
-        <p className="eyebrow">Area pengelola</p>
+    <div className={authStyles["login-wrap"]}>
+      <section className={`${uiStyles["panel"]} ${authStyles["login-card"]}`}>
+        <p className={uiStyles["eyebrow"]}>Area pengelola</p>
         <h1>Masuk</h1>
         <p>Gunakan akun staf untuk mengelola berita dan pesan masuk.</p>
-        {error ? <p className="error-message" role="alert">{error}</p> : null}
+        {error ? <p className={uiStyles["error-message"]} role="alert">{error}</p> : null}
         <form onSubmit={submit}>
-          <div className="form-field">
-            <label className="field-label" htmlFor="username">Nama pengguna</label>
+          <div className={uiStyles["form-field"]}>
+            <label className={uiStyles["field-label"]} htmlFor="username">Nama pengguna</label>
             <input
               autoComplete="username"
-              className="form-control"
+              className={uiStyles["form-control"]}
               id="username"
               onChange={(event) => setUsername(event.target.value)}
               required
               value={username}
             />
           </div>
-          <div className="form-field">
-            <label className="field-label" htmlFor="password">Kata sandi</label>
+          <div className={uiStyles["form-field"]}>
+            <label className={uiStyles["field-label"]} htmlFor="password">Kata sandi</label>
             <input
               autoComplete="current-password"
-              className="form-control"
+              className={uiStyles["form-control"]}
               id="password"
               onChange={(event) => setPassword(event.target.value)}
               required
@@ -58,7 +61,7 @@ export function LoginForm() {
               value={password}
             />
           </div>
-          <button className="button button-primary" disabled={submitting} type="submit">
+          <button className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`} disabled={submitting} type="submit">
             {submitting ? "Memeriksa…" : "Masuk ke dashboard"}
           </button>
         </form>

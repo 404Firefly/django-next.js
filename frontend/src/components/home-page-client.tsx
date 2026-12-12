@@ -1,5 +1,9 @@
 "use client";
 
+import cardStyles from "@/components/content-cards.module.css";
+import homeStyles from "@/components/home-page-client.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -85,33 +89,33 @@ export default function HomePageClient() {
     : [];
 
   return (
-    <div className="home-page">
+    <div className={homeStyles["home-page"]}>
         <ContentFeedback loading={loading} error={error} onRetry={() => void reload()} />
         {profile ? (
           <>
-            <section className="hero-section">
-              <div className="hero-copy">
-                <p className="eyebrow">Mengenal lebih dekat</p>
+            <section className={homeStyles["hero-section"]}>
+              <div className={homeStyles["hero-copy"]}>
+                <p className={uiStyles["eyebrow"]}>Mengenal lebih dekat</p>
                 <h1>{profile.tagline || profile.nama}</h1>
-                {profile.tentang ? <p className="hero-description">{profile.tentang}</p> : null}
-                <div className="hero-actions">
-                  <Link className="button button-primary" href="/profil">
+                {profile.tentang ? <p className={homeStyles["hero-description"]}>{profile.tentang}</p> : null}
+                <div className={homeStyles["hero-actions"]}>
+                  <Link className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`} href="/profil">
                     Tentang kami <span aria-hidden="true">→</span>
                   </Link>
-                  <Link className="button button-text" href="/layanan">
+                  <Link className={`${uiStyles["button"]} ${uiStyles["button-text"]}`} href="/layanan">
                     Lihat layanan
                   </Link>
                 </div>
                 {profile.organisasi_induk ? (
-                  <p className="hero-parent">
+                  <p className={homeStyles["hero-parent"]}>
                     Bagian dari <strong>{profile.organisasi_induk}</strong>
                   </p>
                 ) : null}
               </div>
-              <div className="hero-art">
+              <div className={homeStyles["hero-art"]}>
                 {profile.gambar_utama ? (
                   <Image
-                    className="hero-image"
+                    className={homeStyles["hero-image"]}
                     src={profile.gambar_utama}
                     alt={`Kegiatan ${profile.nama}`}
                     width={1000}
@@ -120,12 +124,12 @@ export default function HomePageClient() {
                     unoptimized
                   />
                 ) : (
-                  <div className="hero-image-placeholder">
+                  <div className={homeStyles["hero-image-placeholder"]}>
                     <span aria-hidden="true">✳</span>
                     <p>Gambar utama belum tersedia</p>
                   </div>
                 )}
-                <div className="hero-stamp" aria-hidden="true">
+                <div className={homeStyles["hero-stamp"]} aria-hidden="true">
                   <span>Ruang</span>
                   <strong>Tumbuh</strong>
                   <span>Bersama</span>
@@ -134,9 +138,9 @@ export default function HomePageClient() {
             </section>
 
             {stats.length ? (
-              <section className="stats-strip" aria-label="Angka penting">
+              <section className={homeStyles["stats-strip"]} aria-label="Angka penting">
                 {stats.map(([label, value], index) => (
-                  <div className="stat-item" key={`${label}-${index}`}>
+                  <div className={homeStyles["stat-item"]} key={`${label}-${index}`}>
                     <strong>{value || "—"}</strong>
                     <span>{label || "Informasi"}</span>
                   </div>
@@ -144,7 +148,7 @@ export default function HomePageClient() {
               </section>
             ) : null}
 
-            <section className="section-block">
+            <section className={cardStyles["section-block"]}>
               <SectionTitle
                 eyebrow="Yang kami lakukan"
                 title="Layanan dan program"
@@ -152,7 +156,7 @@ export default function HomePageClient() {
                 linkText="Semua layanan"
               />
               {data.services.length ? (
-                <div className="card-grid">
+                <div className={cardStyles["card-grid"]}>
                   {data.services.map((service) => (
                     <ServiceCard key={service.id} service={service} />
                   ))}
@@ -162,8 +166,8 @@ export default function HomePageClient() {
               )}
             </section>
 
-            <section className="section-block section-tint">
-              <div className="section-inner">
+            <section className={`${cardStyles["section-block"]} ${cardStyles["section-tint"]}`}>
+              <div className={cardStyles["section-inner"]}>
                 <SectionTitle
                   eyebrow="Cerita dan kabar"
                   title="Berita terbaru"
@@ -171,7 +175,7 @@ export default function HomePageClient() {
                   linkText="Semua berita"
                 />
                 {data.news.length ? (
-                  <div className="card-grid">
+                  <div className={cardStyles["card-grid"]}>
                     {data.news.map((article) => (
                       <NewsCard key={article.id} article={article} />
                     ))}
@@ -182,7 +186,7 @@ export default function HomePageClient() {
               </div>
             </section>
 
-            <section className="section-block">
+            <section className={cardStyles["section-block"]}>
               <SectionTitle
                 eyebrow="Catat waktunya"
                 title="Agenda mendatang"
@@ -190,7 +194,7 @@ export default function HomePageClient() {
                 linkText="Lihat semua agenda"
               />
               {data.agendas.length ? (
-                <div className="agenda-list">
+                <div className={cardStyles["agenda-list"]}>
                   {data.agendas.map((agenda) => (
                     <AgendaItem agenda={agenda} key={agenda.id} />
                   ))}

@@ -1,5 +1,9 @@
 "use client";
 
+import cardStyles from "@/components/content-cards.module.css";
+import profileStyles from "@/components/profile-page-client.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import { useEffect, useState } from "react";
 import { PageIntro, ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
 import { apiGet, listItems, messageFromError } from "@/lib/api";
@@ -43,7 +47,7 @@ export default function ProfilePageClient() {
     : [];
 
   return (
-    <div className="page-container">
+    <div className={uiStyles["page-container"]}>
       <PageIntro
         eyebrow="Tentang organisasi"
         title={profile?.nama || "Profil organisasi"}
@@ -56,51 +60,51 @@ export default function ProfilePageClient() {
             <RemoteImage
               src={profile.gambar_utama}
               alt={`Gambar utama ${profile.nama}`}
-              className="profile-image"
+              className={profileStyles["profile-image"]}
             />
           ) : null}
-          <section className="page-section">
+          <section className={profileStyles["page-section"]}>
             <h2>Tentang kami</h2>
-            <p className="prose-copy">{profile.tentang || "Informasi belum tersedia."}</p>
+            <p className={profileStyles["prose-copy"]}>{profile.tentang || "Informasi belum tersedia."}</p>
           </section>
           {profile.sejarah ? (
-            <section className="page-section">
+            <section className={profileStyles["page-section"]}>
               <h2>Sejarah</h2>
-              <p className="prose-copy">{profile.sejarah}</p>
+              <p className={profileStyles["prose-copy"]}>{profile.sejarah}</p>
             </section>
           ) : null}
           {profile.visi ? (
-            <section className="page-section">
+            <section className={profileStyles["page-section"]}>
               <h2>Visi</h2>
-              <p className="prose-copy">{profile.visi}</p>
+              <p className={profileStyles["prose-copy"]}>{profile.visi}</p>
             </section>
           ) : null}
           {missions.length ? (
-            <section className="page-section">
+            <section className={profileStyles["page-section"]}>
               <h2>Misi</h2>
-              <ol className="prose-copy">
+              <ol className={profileStyles["prose-copy"]}>
                 {missions.map((mission, index) => <li key={`${index}-${mission}`}>{mission}</li>)}
               </ol>
             </section>
           ) : null}
           {stats.length ? (
-            <section className="profile-stats" aria-label="Angka penting organisasi">
+            <section className={profileStyles["profile-stats"]} aria-label="Angka penting organisasi">
               {stats.map(([label, value], index) => (
-                <div className="profile-stat" key={`${label}-${index}`}>
+                <div className={profileStyles["profile-stat"]} key={`${label}-${index}`}>
                   <strong>{value || "—"}</strong>
                   <span>{label || "Informasi"}</span>
                 </div>
               ))}
             </section>
           ) : null}
-          <section className="page-section">
+          <section className={profileStyles["page-section"]}>
             <h2>Pengurus</h2>
             {leaders.length ? (
-              <div className="leaders-grid">
+              <div className={profileStyles["leaders-grid"]}>
                 {leaders.map((leader) => (
-                  <article className="leader-card" key={leader.id}>
-                    <RemoteImage src={leader.foto} alt={`Foto ${leader.nama}`} className="card-image" />
-                    <div className="leader-copy">
+                  <article className={cardStyles["leader-card"]} key={leader.id}>
+                    <RemoteImage src={leader.foto} alt={`Foto ${leader.nama}`} className={cardStyles["card-image"]} />
+                    <div className={cardStyles["leader-copy"]}>
                       <h3>{leader.nama}</h3>
                       <p>{leader.jabatan}</p>
                       {leader.periode ? <p>Periode {leader.periode}</p> : null}

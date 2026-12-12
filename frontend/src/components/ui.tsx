@@ -1,3 +1,5 @@
+import cardStyles from "@/components/content-cards.module.css";
+import uiStyles from "@/components/ui.module.css";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -11,10 +13,10 @@ export function PageIntro({
   description?: string;
 }) {
   return (
-    <header className="page-intro">
-      <p className="eyebrow">{eyebrow}</p>
+    <header className={uiStyles["page-intro"]}>
+      <p className={uiStyles["eyebrow"]}>{eyebrow}</p>
       <h1>{title}</h1>
-      {description ? <p className="page-description">{description}</p> : null}
+      {description ? <p className={uiStyles["page-description"]}>{description}</p> : null}
     </header>
   );
 }
@@ -31,13 +33,13 @@ export function SectionTitle({
   linkText?: string;
 }) {
   return (
-    <div className="section-title">
+    <div className={cardStyles["section-title"]}>
       <div>
-        <p className="eyebrow">{eyebrow}</p>
+        <p className={uiStyles["eyebrow"]}>{eyebrow}</p>
         <h2>{title}</h2>
       </div>
       {href && linkText ? (
-        <Link className="text-link" href={href}>
+        <Link className={uiStyles["text-link"]} href={href}>
           {linkText} <span aria-hidden="true">→</span>
         </Link>
       ) : null}
@@ -56,19 +58,19 @@ export function ContentFeedback({
 }) {
   if (loading) {
     return (
-      <div className="feedback-card" role="status" aria-live="polite">
-        <span className="spinner" aria-hidden="true" />
+      <div className={uiStyles["feedback-card"]} role="status" aria-live="polite">
+        <span className={uiStyles["spinner"]} aria-hidden="true" />
         <span>Memuat informasi dari server…</span>
       </div>
     );
   }
   if (error) {
     return (
-      <div className="feedback-card feedback-error" role="alert">
+      <div className={`${uiStyles["feedback-card"]} ${uiStyles["feedback-error"]}`} role="alert">
         <strong>Informasi belum dapat dimuat.</strong>
         <span>{error}</span>
         {onRetry ? (
-          <button className="button button-outline button-small" onClick={onRetry} type="button">
+          <button className={`${uiStyles["button"]} ${uiStyles["button-outline"]} ${uiStyles["button-small"]}`} onClick={onRetry} type="button">
             Coba lagi
           </button>
         ) : null}
@@ -86,8 +88,8 @@ export function EmptyState({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="empty-state">
-      <span className="empty-mark" aria-hidden="true">✳</span>
+    <div className={uiStyles["empty-state"]}>
+      <span className={uiStyles["empty-mark"]} aria-hidden="true">✳</span>
       <h3>{title}</h3>
       {children ? <p>{children}</p> : null}
     </div>
@@ -105,14 +107,14 @@ export function RemoteImage({
 }) {
   if (!src) {
     return (
-      <div className={`image-placeholder ${className}`} role="img" aria-label={alt}>
+      <div className={`${uiStyles["image-placeholder"]} ${className}`} role="img" aria-label={alt}>
         <span aria-hidden="true">✳</span>
       </div>
     );
   }
   return (
     <Image
-      className={`remote-image ${className}`}
+      className={`${uiStyles["remote-image"]} ${className}`}
       src={src}
       alt={alt}
       width={900}

@@ -1,0 +1,42 @@
+.login-wrap {
+  width: min(480px, calc(100% - 40px));
+  margin: 64px auto;
+}
+
+.login-card h1 {
+  margin: 5px 0 8px;
+  color: var(--green-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.login-card {
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+}
+
+.login-card > p {
+  margin: 0 0 25px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 680px) {
+
+  .login-card {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .login-wrap {
+    width: calc(100% - 28px);
+    margin: 38px auto;
+  }
+
+  .login-card {
+    padding: 20px;
+  }
+}

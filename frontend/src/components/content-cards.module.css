@@ -1,0 +1,267 @@
+.section-block {
+  width: min(1200px, calc(100% - 48px));
+  margin: 100px auto 0;
+}
+
+.section-tint {
+  width: 100%;
+  overflow: hidden;
+  padding: 76px 0 82px;
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.62), transparent 25%),
+    var(--cream);
+}
+
+.section-inner {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  margin: 6px 0 0;
+  color: var(--green-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.section-title > a {
+  flex: 0 0 auto;
+  margin-bottom: 5px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.content-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 21px;
+  background: white;
+  box-shadow: 0 7px 22px rgba(27, 55, 45, 0.035);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.content-card:hover,
+.content-card:focus-within {
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+
+.card-image-link {
+  display: block;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 230px;
+  background: linear-gradient(145deg, #e1ebe3, #f1e8d8);
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.content-card:hover .card-image {
+  transform: scale(1.025);
+}
+
+.card-body {
+  padding: 22px 23px 25px;
+}
+
+.card-kicker {
+  margin: 0 0 9px;
+  color: var(--coral);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.card-body h3 {
+  margin: 0 0 9px;
+  color: var(--green-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.card-body h3 a:hover {
+  color: var(--coral);
+}
+
+.card-body > p:not(.card-kicker) {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.agenda-list {
+  display: grid;
+  gap: 12px;
+}
+
+.agenda-item {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: white;
+}
+
+.agenda-date {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding: 8px;
+  border-radius: 13px;
+  background: var(--green-soft);
+  color: var(--green);
+  line-height: 1.2;
+}
+
+.agenda-date span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29px;
+}
+
+.agenda-date small {
+  margin-top: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.agenda-copy h3 {
+  margin: 0 0 4px;
+  color: var(--green-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.agenda-copy p {
+  margin: 3px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.leader-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(27, 55, 45, 0.04);
+}
+
+.leader-card .card-image {
+  height: 220px;
+}
+
+.leader-copy {
+  padding: 15px;
+}
+
+.leader-copy h3 {
+  margin: 0;
+  color: var(--green);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.leader-copy p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .section-block,
+.section-inner {
+    width: calc(100% - 36px);
+  }
+
+  .section-block {
+    margin-top: 60px;
+  }
+
+  .section-tint {
+    width: 100%;
+    padding: 48px 0 54px;
+    border-radius: 24px;
+  }
+
+  .section-title {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 19px;
+  }
+
+  .section-title h2 {
+    font-size: 32px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card-image {
+    height: 220px;
+  }
+
+  .agenda-item {
+    grid-template-columns: 72px 1fr;
+    gap: 14px;
+  }
+
+  .agenda-date span {
+    font-size: 24px;
+  }
+
+  .leader-card .card-image {
+    height: 180px;
+  }
+
+  .leader-copy {
+    padding: 12px;
+  }
+
+  .leader-copy h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-block,
+.section-inner {
+    width: calc(100% - 28px);
+  }
+
+  .section-title h2 {
+    font-size: 29px;
+  }
+}

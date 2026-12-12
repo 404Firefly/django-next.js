@@ -1,3 +1,4 @@
+import shellStyles from "@/components/site-shell.module.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
@@ -19,7 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="id" data-scroll-behavior="smooth">
       <body>
         <SiteHeader />
-        <main className="site-main">{children}</main>
+        <main className={shellStyles["site-main"]}>{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -1,0 +1,40 @@
+.search-form {
+  display: flex;
+  max-width: 650px;
+  gap: 10px;
+  margin: 0 auto 27px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.pagination a,
+.pagination span {
+  display: grid;
+  min-width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.pagination .is-current {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+
+@media (max-width: 680px) {
+
+  .search-form {
+    flex-direction: column;
+  }
+}

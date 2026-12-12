@@ -438,3 +438,36 @@ npm run lint
 npx tsc --noEmit
 npm run build
 ```
+
+### Menjalankan dengan Docker
+
+Dengan Docker Compose v2.24 atau lebih baru, jalankan dari root repo:
+
+```powershell
+docker compose up --build
+```
+
+Frontend tersedia di `http://localhost:3000`, API di `http://localhost:8000/api/`,
+dan Swagger UI di `http://localhost:8000/api/docs/`. Compose menjalankan
+PostgreSQL 17, migrasi otomatis sebelum Gunicorn, dan menyimpan database serta
+media pada named volume. `DEBUG` dinonaktifkan di container API; WhiteNoise
+menyajikan static files admin.
+
+Compose membaca `backend/.env.example` dan, jika ada, menimpa nilainya dengan
+`backend/.env`. Kunci bawaan di contoh hanya placeholder pengembangan lokal;
+ganti dengan secret yang kuat sebelum memakai konfigurasi ini di lingkungan
+yang dapat diakses pihak lain. `NEXT_PUBLIC_API_URL` frontend ditanam pada saat
+image dibangun; untuk URL lain, set nilainya saat menjalankan `docker compose`.
+Data awal `seed_data` tetap tidak tersedia sampai dataset riil terverifikasi
+beserta izin medianya disiapkan.
+
+Perintah operasional:
+
+```powershell
+docker compose exec api uv run python manage.py createsuperuser
+docker compose down
+```
+
+Data PostgreSQL dan gambar tetap tersimpan setelah `down` dan `up` kembali.
+Gunakan `docker compose down -v` hanya jika memang ingin menghapus kedua volume
+tersebut.

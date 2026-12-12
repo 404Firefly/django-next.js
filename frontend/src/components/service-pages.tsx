@@ -1,5 +1,9 @@
 "use client";
 
+import cardStyles from "@/components/content-cards.module.css";
+import detailStyles from "@/components/content-detail.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PageIntro, ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
@@ -30,7 +34,7 @@ export function ServiceListPage() {
   }, []);
 
   return (
-    <div className="page-container">
+    <div className={uiStyles["page-container"]}>
       <PageIntro
         eyebrow="Apa yang kami lakukan"
         title="Layanan dan program"
@@ -41,7 +45,7 @@ export function ServiceListPage() {
         <EmptyState title="Belum ada layanan yang dipublikasikan." />
       ) : null}
       {services.length ? (
-        <div className="card-grid">
+        <div className={cardStyles["card-grid"]}>
           {services.map((service) => <ServiceCard key={service.id} service={service} />)}
         </div>
       ) : null}
@@ -89,26 +93,26 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
 
   if (missing) {
     return (
-      <div className="not-found">
+      <div className={uiStyles["not-found"]}>
         <strong>404</strong>
         <h1>Layanan tidak ditemukan</h1>
-        <Link className="back-link" href="/layanan">Kembali ke layanan →</Link>
+        <Link className={uiStyles["back-link"]} href="/layanan">Kembali ke layanan →</Link>
       </div>
     );
   }
 
   return (
-    <article className="content-detail">
+    <article className={detailStyles["content-detail"]}>
       <ContentFeedback loading={loading} error={error} />
       {service ? (
         <>
-          <p className="eyebrow"><Link href="/layanan">Layanan / Program</Link></p>
+          <p className={uiStyles["eyebrow"]}><Link href="/layanan">Layanan / Program</Link></p>
           <h1>{service.nama}</h1>
-          {service.ringkasan ? <p className="detail-meta">{service.ringkasan}</p> : null}
+          {service.ringkasan ? <p className={detailStyles["detail-meta"]}>{service.ringkasan}</p> : null}
           {service.gambar ? (
-            <RemoteImage src={service.gambar} alt={service.nama} className="detail-cover" />
+            <RemoteImage src={service.gambar} alt={service.nama} className={detailStyles["detail-cover"]} />
           ) : null}
-          <div className="detail-body">{service.deskripsi || service.ringkasan}</div>
+          <div className={detailStyles["detail-body"]}>{service.deskripsi || service.ringkasan}</div>
         </>
       ) : null}
     </article>

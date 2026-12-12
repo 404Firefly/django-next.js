@@ -1,5 +1,10 @@
 "use client";
 
+import cardStyles from "@/components/content-cards.module.css";
+import detailStyles from "@/components/content-detail.module.css";
+import newsStyles from "@/components/news-pages.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -68,27 +73,27 @@ export function NewsListing({
   };
 
   return (
-    <div className="page-container">
-      <header className="page-intro">
-        <p className="eyebrow">Cerita dan kabar</p>
+    <div className={uiStyles["page-container"]}>
+      <header className={uiStyles["page-intro"]}>
+        <p className={uiStyles["eyebrow"]}>Cerita dan kabar</p>
         <h1>Berita</h1>
-        <p className="page-description">Kabar terbaru yang dipublikasikan oleh pengelola.</p>
+        <p className={uiStyles["page-description"]}>Kabar terbaru yang dipublikasikan oleh pengelola.</p>
       </header>
-      <form className="search-form" onSubmit={submitSearch} role="search">
-        <label className="visually-hidden" htmlFor="news-search">Cari berita</label>
+      <form className={newsStyles["search-form"]} onSubmit={submitSearch} role="search">
+        <label className={uiStyles["visually-hidden"]} htmlFor="news-search">Cari berita</label>
         <input
-          className="form-control"
+          className={uiStyles["form-control"]}
           id="news-search"
           name="q"
           onChange={(event) => setDraftQuery(event.target.value)}
           placeholder="Cari berita…"
           value={draftQuery}
         />
-        <button className="button button-primary" type="submit">Cari berita</button>
+        <button className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`} type="submit">Cari berita</button>
       </form>
       <ContentFeedback loading={loading} error={error} onRetry={retryLoad} />
       {result && result.results.length ? (
-        <div className="card-grid">
+        <div className={cardStyles["card-grid"]}>
           {result.results.map((article) => <NewsCard article={article} key={article.id} />)}
         </div>
       ) : null}
@@ -96,11 +101,11 @@ export function NewsListing({
         <EmptyState title="Berita tidak ditemukan." />
       ) : null}
       {result && pageCount > 1 ? (
-        <nav className="pagination" aria-label="Navigasi halaman berita">
+        <nav className={newsStyles["pagination"]} aria-label="Navigasi halaman berita">
           {page > 1 ? <Link href={hrefForPage(page - 1)} aria-label="Halaman sebelumnya">←</Link> : null}
           {Array.from({ length: pageCount }, (_, index) => index + 1).map((pageNumber) =>
             pageNumber === page ? (
-              <span className="is-current" aria-current="page" key={pageNumber}>{pageNumber}</span>
+              <span className={newsStyles["is-current"]} aria-current="page" key={pageNumber}>{pageNumber}</span>
             ) : (
               <Link href={hrefForPage(pageNumber)} key={pageNumber}>{pageNumber}</Link>
             ),
@@ -158,26 +163,26 @@ export function NewsDetailPage({ slug }: { slug: string }) {
 
   if (missing) {
     return (
-      <div className="not-found">
+      <div className={uiStyles["not-found"]}>
         <strong>404</strong>
         <h1>Berita tidak ditemukan</h1>
-        <Link className="back-link" href="/berita">Kembali ke berita →</Link>
+        <Link className={uiStyles["back-link"]} href="/berita">Kembali ke berita →</Link>
       </div>
     );
   }
 
   return (
     <>
-      <article className="content-detail">
+      <article className={detailStyles["content-detail"]}>
         <ContentFeedback loading={loading} error={error} />
         {article ? (
           <>
-            <p className="eyebrow"><Link href="/berita">Berita</Link></p>
+            <p className={uiStyles["eyebrow"]}><Link href="/berita">Berita</Link></p>
             <h1>{article.judul}</h1>
-            <p className="detail-meta">{formatDate(article.tanggal_terbit)}</p>
+            <p className={detailStyles["detail-meta"]}>{formatDate(article.tanggal_terbit)}</p>
             {article.gambar_sampul ? (
               <Image
-                className="detail-cover"
+                className={detailStyles["detail-cover"]}
                 src={article.gambar_sampul}
                 alt={article.judul}
                 width={1200}
@@ -185,17 +190,17 @@ export function NewsDetailPage({ slug }: { slug: string }) {
                 unoptimized
               />
             ) : null}
-            {article.ringkasan ? <p className="page-description">{article.ringkasan}</p> : null}
-            <div className="detail-body">{article.isi}</div>
+            {article.ringkasan ? <p className={uiStyles["page-description"]}>{article.ringkasan}</p> : null}
+            <div className={detailStyles["detail-body"]}>{article.isi}</div>
           </>
         ) : null}
       </article>
       {article && related.length ? (
-        <section className="section-block">
-          <div className="section-title">
-            <div><p className="eyebrow">Baca juga</p><h2>Berita lainnya</h2></div>
+        <section className={cardStyles["section-block"]}>
+          <div className={cardStyles["section-title"]}>
+            <div><p className={uiStyles["eyebrow"]}>Baca juga</p><h2>Berita lainnya</h2></div>
           </div>
-          <div className="card-grid">
+          <div className={cardStyles["card-grid"]}>
             {related.map((item) => <NewsCard article={item} key={item.id} />)}
           </div>
         </section>

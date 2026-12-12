@@ -1,0 +1,13 @@
+.agenda-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+}
+
+@media (max-width: 680px) {
+
+  .agenda-groups {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

@@ -1,5 +1,8 @@
 "use client";
 
+import contactStyles from "@/components/contact-page.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import { FormEvent, useEffect, useState } from "react";
 import {
   apiGet,
@@ -83,16 +86,16 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="page-container">
+    <div className={uiStyles["page-container"]}>
       <PageIntro
         eyebrow="Hubungi kami"
         title="Kontak"
         description="Kirim pertanyaan melalui formulir. Pesan akan diterima oleh pengelola."
       />
       <ContentFeedback loading={profileLoading} error={profileError} />
-      <div className="contact-grid">
-        <aside className="contact-panel">
-          <p className="eyebrow">Informasi resmi</p>
+      <div className={contactStyles["contact-grid"]}>
+        <aside className={contactStyles["contact-panel"]}>
+          <p className={uiStyles["eyebrow"]}>Informasi resmi</p>
           <h2>{profile?.nama_singkat || profile?.nama || "Kontak organisasi"}</h2>
           {profile?.alamat ? <p><strong>Alamat</strong><br />{profile.alamat}</p> : null}
           {profile?.jam_layanan ? <p><strong>Jam layanan</strong><br />{profile.jam_layanan}</p> : null}
@@ -105,22 +108,22 @@ export default function ContactPage() {
           ) : null}
         </aside>
 
-        <form className="contact-form" onSubmit={submit} noValidate>
+        <form className={uiStyles["panel"]} onSubmit={submit} noValidate>
           <h2>Kirim pesan</h2>
           {success ? (
-            <p className="success-message" role="status">
+            <p className={uiStyles["success-message"]} role="status">
               Pesan berhasil dikirim. Terima kasih telah menghubungi kami.
             </p>
           ) : null}
-          {submitError ? <p className="error-message" role="alert">{submitError}</p> : null}
+          {submitError ? <p className={uiStyles["error-message"]} role="alert">{submitError}</p> : null}
           {fields.map(({ name, label }) => (
-            <div className="form-field" key={name}>
-              <label className="field-label" htmlFor={`contact-${name}`}>{label}</label>
+            <div className={uiStyles["form-field"]} key={name}>
+              <label className={uiStyles["field-label"]} htmlFor={`contact-${name}`}>{label}</label>
               {name === "pesan" ? (
                 <textarea
                   aria-describedby={fieldErrors[name] ? `contact-${name}-error` : undefined}
                   aria-invalid={Boolean(fieldErrors[name])}
-                  className="form-control"
+                  className={uiStyles["form-control"]}
                   id={`contact-${name}`}
                   minLength={20}
                   onChange={(event) => setValues((current) => ({ ...current, [name]: event.target.value }))}
@@ -132,7 +135,7 @@ export default function ContactPage() {
                 <input
                   aria-describedby={fieldErrors[name] ? `contact-${name}-error` : undefined}
                   aria-invalid={Boolean(fieldErrors[name])}
-                  className="form-control"
+                  className={uiStyles["form-control"]}
                   id={`contact-${name}`}
                   onChange={(event) => setValues((current) => ({ ...current, [name]: event.target.value }))}
                   required
@@ -141,13 +144,13 @@ export default function ContactPage() {
                 />
               )}
               {fieldErrors[name] ? (
-                <span className="field-error" id={`contact-${name}-error`}>
+                <span className={uiStyles["field-error"]} id={`contact-${name}-error`}>
                   {fieldErrors[name]}
                 </span>
               ) : null}
             </div>
           ))}
-          <button className="button button-primary" disabled={submitting} type="submit">
+          <button className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`} disabled={submitting} type="submit">
             {submitting ? "Mengirim…" : "Kirim pesan"}
           </button>
         </form>

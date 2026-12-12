@@ -1,5 +1,9 @@
 "use client";
 
+import agendaStyles from "@/components/agenda-page-client.module.css";
+import cardStyles from "@/components/content-cards.module.css";
+import uiStyles from "@/components/ui.module.css";
+
 import { useEffect, useState } from "react";
 import { AgendaItem } from "@/components/content-cards";
 import { ContentFeedback, EmptyState, PageIntro } from "@/components/ui";
@@ -35,7 +39,7 @@ export default function AgendaPageClient() {
   }, []);
 
   return (
-    <div className="page-container">
+    <div className={uiStyles["page-container"]}>
       <PageIntro
         eyebrow="Jadwal kegiatan"
         title="Agenda"
@@ -43,11 +47,11 @@ export default function AgendaPageClient() {
       />
       <ContentFeedback loading={loading} error={error} />
       {!loading && !error ? (
-        <div className="agenda-groups">
+        <div className={agendaStyles["agenda-groups"]}>
           <section>
             <h2>Yang akan datang</h2>
             {upcoming.length ? (
-              <div className="agenda-list">
+              <div className={cardStyles["agenda-list"]}>
                 {upcoming.map((agenda) => <AgendaItem agenda={agenda} key={agenda.id} />)}
               </div>
             ) : (
@@ -57,7 +61,7 @@ export default function AgendaPageClient() {
           <section>
             <h2>Sudah terlaksana</h2>
             {completed.length ? (
-              <div className="agenda-list">
+              <div className={cardStyles["agenda-list"]}>
                 {completed.map((agenda) => <AgendaItem agenda={agenda} key={agenda.id} />)}
               </div>
             ) : (
