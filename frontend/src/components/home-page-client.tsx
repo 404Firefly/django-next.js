@@ -94,45 +94,43 @@ export default function HomePageClient() {
         {profile ? (
           <>
             <section className={homeStyles["hero-section"]}>
+              <div className={homeStyles["hero-art"]}>
+                <Image
+                  className={homeStyles["hero-image"]}
+                  src="/gambarhero1.png"
+                  alt={`Kegiatan ${profile.nama}`}
+                  fill
+                  priority
+                  sizes="100vw"
+                />
+              </div>
               <div className={homeStyles["hero-copy"]}>
-                <p className={uiStyles["eyebrow"]}>Mengenal lebih dekat</p>
+                <div className={homeStyles["hero-meta-row"]}>
+                  <p className={`${uiStyles["eyebrow"]} ${homeStyles["hero-eyebrow"]}`}>
+                    Mengenal lebih dekat
+                  </p>
+                  {profile.organisasi_induk ? (
+                    <p className={homeStyles["hero-parent"]}>
+                      <span>Bagian dari</span>
+                      <strong>{profile.organisasi_induk}</strong>
+                    </p>
+                  ) : null}
+                </div>
                 <h1>{profile.tagline || profile.nama}</h1>
                 {profile.tentang ? <p className={homeStyles["hero-description"]}>{profile.tentang}</p> : null}
                 <div className={homeStyles["hero-actions"]}>
-                  <Link className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`} href="/profil">
+                  <Link
+                    className={`${uiStyles["button"]} ${uiStyles["button-primary"]} ${homeStyles["hero-primary-link"]}`}
+                    href="/profil"
+                  >
                     Tentang kami <span aria-hidden="true">→</span>
                   </Link>
-                  <Link className={`${uiStyles["button"]} ${uiStyles["button-text"]}`} href="/layanan">
+                  <Link
+                    className={`${uiStyles["button"]} ${uiStyles["button-text"]} ${homeStyles["hero-secondary-link"]}`}
+                    href="/layanan"
+                  >
                     Lihat layanan
                   </Link>
-                </div>
-                {profile.organisasi_induk ? (
-                  <p className={homeStyles["hero-parent"]}>
-                    Bagian dari <strong>{profile.organisasi_induk}</strong>
-                  </p>
-                ) : null}
-              </div>
-              <div className={homeStyles["hero-art"]}>
-                {profile.gambar_utama ? (
-                  <Image
-                    className={homeStyles["hero-image"]}
-                    src={profile.gambar_utama}
-                    alt={`Kegiatan ${profile.nama}`}
-                    width={1000}
-                    height={900}
-                    priority
-                    unoptimized
-                  />
-                ) : (
-                  <div className={homeStyles["hero-image-placeholder"]}>
-                    <span aria-hidden="true">✳</span>
-                    <p>Gambar utama belum tersedia</p>
-                  </div>
-                )}
-                <div className={homeStyles["hero-stamp"]} aria-hidden="true">
-                  <span>Ruang</span>
-                  <strong>Tumbuh</strong>
-                  <span>Bersama</span>
                 </div>
               </div>
             </section>
@@ -148,7 +146,10 @@ export default function HomePageClient() {
               </section>
             ) : null}
 
-            <section className={cardStyles["section-block"]}>
+            <section
+              className={`${cardStyles["section-block"]} ${homeStyles["program-anchor"]}`}
+              id="program"
+            >
               <SectionTitle
                 eyebrow="Yang kami lakukan"
                 title="Layanan dan program"

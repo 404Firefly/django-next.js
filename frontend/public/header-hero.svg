@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 390 220"
+     width="390"
+     height="220"
+     preserveAspectRatio="none">
+  <path
+    fill="#FFFFFF"
+    d="
+      M0 0
+      H390
+      V145
+      C365 145 350 210 325 210
+      C300 210 285 145 260 145
+      C235 145 220 210 195 210
+      C170 210 155 145 130 145
+      C105 145 90 210 65 210
+      C40 210 25 145 0 145
+      Z
+    "
+  />
+</svg>

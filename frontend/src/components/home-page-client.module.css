@@ -1,61 +1,99 @@
 .home-page {
-  overflow: hidden;
+  display: flow-root;
+  overflow-x: clip;
+}
+
+.program-anchor {
+  scroll-margin-top: 150px;
 }
 
 .hero-section {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  width: min(1200px, calc(100% - 48px));
-  min-height: 560px;
-  align-items: center;
-  grid-template-columns: 1.03fr 0.97fr;
-  gap: 50px;
-  margin: 30px auto 0;
-  overflow: hidden;
-  padding: 58px 54px 68px;
-  border: 1px solid #e8eadf;
-  border-radius: 34px;
-  background:
-    radial-gradient(circle at 84% 17%, rgba(255, 255, 255, 0.82), transparent 28%),
-    linear-gradient(120deg, #eff5ec 0%, #fbf3e5 100%);
-}
-
-.hero-section::before {
-  position: absolute;
-  z-index: -1;
-  right: -100px;
-  bottom: -180px;
-  width: 410px;
-  height: 410px;
-  border: 1px solid rgba(25, 84, 64, 0.1);
-  border-radius: 50%;
-  box-shadow: 0 0 0 34px rgba(255, 255, 255, 0.18), 0 0 0 68px rgba(255, 255, 255, 0.12);
-  content: "";
+  width: 100%;
+  margin: -60px 0 0;
 }
 
 .hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 590px;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: 2;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0;
+  font-family: var(--font-poppins), sans-serif;
+  transform: translate(-50%, -50%);
+}
+
+.hero-meta-row {
+  display: flex;
+  width: min(760px, 100%);
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.hero-copy .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffe0a0;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  backdrop-filter: blur(10px);
+}
+
+.hero-actions .hero-primary-link {
+  border-color: #ffd16b;
+  background: linear-gradient(135deg, #ffe08a, #f3ab32);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  color: #342516;
+}
+
+.hero-actions .hero-primary-link:hover {
+  border-color: #ffe7a9;
+  background: linear-gradient(135deg, #ffe9ad, #ffc75b);
+  color: #342516;
+}
+
+.hero-actions .hero-secondary-link {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  backdrop-filter: blur(8px);
+}
+
+.hero-actions .hero-secondary-link:hover {
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
 }
 
 .hero-copy h1 {
-  margin: 15px 0 18px;
-  color: var(--green-deep);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(42px, 6vw, 72px);
-  font-weight: 500;
-  letter-spacing: -0.05em;
-  line-height: 1.03;
+  max-width: 760px;
+  margin: 0 0 18px;
+  color: white;
+  font-size: clamp(40px, 5.6vw, 45px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  text-wrap: balance;
+  text-shadow: 0 3px 28px rgba(0, 0, 0, 0.38);
 }
 
 .hero-description {
   max-width: 510px;
   margin: 0;
-  color: #596a63;
-  font-size: 16px;
-  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 15px;
+  line-height: 1.85;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
 }
 
 .hero-actions {
@@ -67,84 +105,64 @@
 }
 
 .hero-parent {
-  margin-top: 30px;
-  color: var(--muted);
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  background: rgba(20, 20, 22, 0.24);
+  color: rgba(255, 255, 255, 0.78);
   font-size: 12px;
+  backdrop-filter: blur(8px);
 }
 
 .hero-parent strong {
-  color: var(--green);
+  color: #ffe0a0;
+  font-weight: 600;
 }
 
 .hero-art {
   position: relative;
-  min-height: 430px;
-  padding: 22px 24px 24px 0;
+  width: 100%;
+  height: clamp(520px, 68vh, 820px);
+  overflow: hidden;
+  background: var(--paper);
+  mask-image: url("/wave-hero-header-landai.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  mask-mode: alpha;
+  -webkit-mask-image: url("/wave-hero-header-landai.svg");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
 }
 
-.hero-art::before {
+.hero-art::after {
   position: absolute;
-  top: 0;
-  right: -12px;
-  width: 75%;
-  height: 82%;
-  border: 1px solid #c7d9ca;
-  border-radius: 48% 48% 28px 28px;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 17, 20, 0.78) 0%,
+    rgba(16, 17, 20, 0.58) 38%,
+    rgba(16, 17, 20, 0.12) 100%
+  );
   content: "";
+  pointer-events: none;
 }
 
-.hero-image,
-.hero-image-placeholder {
-  position: relative;
+.hero-image {
   display: block;
   width: 100%;
-  height: 390px;
-  border: 8px solid rgba(255, 255, 255, 0.75);
-  border-radius: 48% 48% 28px 28px;
-  background: linear-gradient(145deg, #dce9df, #f3eadb);
-  box-shadow: var(--soft-shadow);
+  z-index: 0;
   object-fit: cover;
-}
-
-.hero-image-placeholder {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  color: var(--green);
-}
-
-.hero-image-placeholder span {
-  color: var(--coral);
-  font-size: 50px;
-}
-
-.hero-image-placeholder p {
-  margin: 4px 0;
-  font-size: 12px;
-}
-
-.hero-stamp {
-  position: absolute;
-  right: -10px;
-  bottom: 12px;
-  display: grid;
-  width: 124px;
-  height: 124px;
-  align-content: center;
-  justify-items: center;
-  border: 7px solid var(--paper);
-  border-radius: 50%;
-  background: var(--sunflower);
-  color: var(--green-deep);
-  font-size: 11px;
-  line-height: 1.2;
-  transform: rotate(9deg);
-}
-
-.hero-stamp strong {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 22px;
-  font-weight: 500;
+  object-position: center 45%;
 }
 
 .stats-strip {
@@ -182,70 +200,82 @@
 }
 
 @media (max-width: 920px) {
-
   .hero-section {
-    min-height: 0;
-    grid-template-columns: 1fr 0.8fr;
-    gap: 25px;
-    padding-top: 55px;
+    margin-top: -45px;
   }
 
-  .hero-art {
-    min-height: 360px;
-  }
+.hero-art {
+  height: clamp(500px, 68vh, 600px);
 
-  .hero-image,
-.hero-image-placeholder {
-    height: 330px;
+  mask-image: url("/wave-hero-header-landai-mobile.svg");
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+
+  -webkit-mask-image: url("/wave-hero-header-landai-mobile.svg");
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+}
+
+  .hero-copy {
+    width: min(760px, calc(100% - 48px));
   }
 }
 
 @media (max-width: 680px) {
-  .hero-section,
-.stats-strip {
+  .stats-strip {
     width: calc(100% - 36px);
   }
 
   .hero-section {
-    display: flex;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 25px;
-    margin-top: 8px;
-    padding: 32px 22px 24px;
-    border-radius: 25px;
+    margin-top: -68px;
+  }
+
+  .hero-art {
+    height: clamp(500px, 68vh, 600px);
+  }
+
+  .hero-art::after {
+    background: linear-gradient(
+      180deg,
+      rgba(16, 17, 20, 0.28) 0%,
+      rgba(16, 17, 20, 0.68) 34%,
+      rgba(16, 17, 20, 0.78) 100%
+    );
+  }
+
+  .hero-copy {
+    top: 45%;
+    width: calc(100% - 36px);
+  }
+
+  .hero-meta-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-parent {
+    font-size: 11px;
   }
 
   .hero-copy h1 {
     max-width: 560px;
-    font-size: clamp(42px, 12vw, 58px);
+    font-size: clamp(42px, 12vw, 45px);
   }
 
   .hero-description {
     font-size: 14px;
   }
 
-  .hero-art {
-    min-height: 310px;
-    margin: 0 6px 0 0;
-    padding: 10px 13px 14px 0;
-  }
-
-  .hero-image,
-.hero-image-placeholder {
-    height: 290px;
-  }
-
-  .hero-stamp {
-    right: -15px;
-    bottom: 0;
-    width: 100px;
-    height: 100px;
-    font-size: 9px;
-  }
-
-  .hero-stamp strong {
-    font-size: 18px;
+  .hero-actions {
+    max-width: 100%;
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-top: 22px;
   }
 
   .stats-strip {
@@ -267,19 +297,16 @@
 }
 
 @media (max-width: 480px) {
-  .hero-section,
-.stats-strip {
+  .stats-strip {
+    width: calc(100% - 28px);
+  }
+
+  .hero-copy {
     width: calc(100% - 28px);
   }
 
   .hero-copy h1 {
     font-size: clamp(38px, 11vw, 52px);
-  }
-
-  .hero-actions {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 10px;
   }
 
   .hero-actions button {

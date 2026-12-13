@@ -6,19 +6,9 @@ import uiStyles from "@/components/ui.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { apiGet, listItems, messageFromError } from "@/lib/api";
 import type { ListResponse, Profil, TautanTerkait } from "@/lib/types";
-
-const navigation = [
-  { href: "/", label: "Beranda" },
-  { href: "/profil", label: "Profil" },
-  { href: "/layanan", label: "Layanan" },
-  { href: "/ppdb", label: "PPDB" },
-  { href: "/berita", label: "Berita" },
-  { href: "/agenda", label: "Agenda" },
-  { href: "/kontak", label: "Kontak" },
-];
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -26,6 +16,21 @@ export function SiteHeader() {
   const [profileLoading, setProfileLoading] = useState(true);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+  const informationActive = ["/agenda", "/berita", "/kontak"].some(isActive);
+  const openDropdownOnHover = (event: MouseEvent<HTMLDetailsElement>) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      event.currentTarget.open = true;
+    }
+  };
+  const closeDropdownOnMouseLeave = (event: MouseEvent<HTMLDetailsElement>) => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      event.currentTarget.open = false;
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -86,25 +91,90 @@ export function SiteHeader() {
           id="primary-navigation"
           aria-label="Navigasi utama"
         >
-          {navigation.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
+          <Link
+            className={`${shellStyles["nav-link"]}${isActive("/") ? ` ${shellStyles["is-active"]}` : ""}`}
+            href="/"
+            aria-current={isActive("/") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            HOME
+          </Link>
+          <Link
+            className={`${shellStyles["nav-link"]}${isActive("/profil") ? ` ${shellStyles["is-active"]}` : ""}`}
+            href="/profil"
+            aria-current={isActive("/profil") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            PROFILE
+          </Link>
+          <details
+            className={`${shellStyles["nav-group"]}${pathname.startsWith("/layanan") ? ` ${shellStyles["nav-group-active"]}` : ""}`}
+            onMouseEnter={openDropdownOnHover}
+            onMouseLeave={closeDropdownOnMouseLeave}
+          >
+            <summary>
+              MODEL PEMBELAJARAN <span aria-hidden="true">▼</span>
+            </summary>
+            <div className={shellStyles["nav-group-menu"]}>
               <Link
-                className={`${shellStyles["nav-link"]}${active ? ` ${shellStyles["is-active"]}` : ""}`}
-                href={item.href}
-                key={item.href}
-                aria-current={active ? "page" : undefined}
+                className={`${shellStyles["nav-link"]}${isActive("/layanan") ? ` ${shellStyles["is-active"]}` : ""}`}
+                href="/layanan"
+                aria-current={isActive("/layanan") ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                {item.label}
+                Layanan
               </Link>
-            );
-          })}
-          <Link className={shellStyles["nav-login"]} href="/masuk" onClick={() => setMenuOpen(false)}>
-            Masuk pengurus <span aria-hidden="true">↗</span>
+              <Link
+                className={shellStyles["nav-link"]}
+                href="/#program"
+                onClick={() => setMenuOpen(false)}
+              >
+                Program
+              </Link>
+            </div>
+          </details>
+          <details
+            className={`${shellStyles["nav-group"]}${informationActive ? ` ${shellStyles["nav-group-active"]}` : ""}`}
+            onMouseEnter={openDropdownOnHover}
+            onMouseLeave={closeDropdownOnMouseLeave}
+          >
+            <summary>
+              INFORMASI <span aria-hidden="true">▼</span>
+            </summary>
+            <div className={shellStyles["nav-group-menu"]}>
+              <Link
+                className={`${shellStyles["nav-link"]}${isActive("/agenda") ? ` ${shellStyles["is-active"]}` : ""}`}
+                href="/agenda"
+                aria-current={isActive("/agenda") ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                Agenda
+              </Link>
+              <Link
+                className={`${shellStyles["nav-link"]}${isActive("/berita") ? ` ${shellStyles["is-active"]}` : ""}`}
+                href="/berita"
+                aria-current={isActive("/berita") ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                Berita
+              </Link>
+              <Link
+                className={`${shellStyles["nav-link"]}${isActive("/kontak") ? ` ${shellStyles["is-active"]}` : ""}`}
+                href="/kontak"
+                aria-current={isActive("/kontak") ? "page" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                Kontak
+              </Link>
+            </div>
+          </details>
+          <Link
+            className={`${shellStyles["nav-link"]} ${shellStyles["nav-ppdb"]}${isActive("/ppdb") ? ` ${shellStyles["is-active"]}` : ""}`}
+            href="/ppdb"
+            aria-current={isActive("/ppdb") ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
+          >
+            PPDB
           </Link>
         </nav>
       </div>
@@ -113,6 +183,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
+  const pathname = usePathname();
   const [profile, setProfile] = useState<Profil | null>(null);
   const [links, setLinks] = useState<TautanTerkait[]>([]);
   const [loading, setLoading] = useState(true);
@@ -141,7 +212,20 @@ export function SiteFooter() {
   }, []);
 
   return (
-    <footer className={shellStyles["site-footer"]}>
+    <>
+      {pathname === "/" ? (
+        <section className={shellStyles["staff-access"]} aria-labelledby="staff-access-title">
+          <div className={shellStyles["staff-access-copy"]}>
+            <p className={`${uiStyles["eyebrow"]} ${shellStyles["footer-eyebrow"]}`}>Area staf</p>
+            <h2 id="staff-access-title">Mengelola informasi sekolah?</h2>
+            <p>Staf dapat masuk untuk mengelola berita dan pesan yang diterima.</p>
+          </div>
+          <Link className={shellStyles["staff-access-link"]} href="/masuk">
+            Masuk staf <span aria-hidden="true">↗</span>
+          </Link>
+        </section>
+      ) : null}
+      <footer className={shellStyles["site-footer"]}>
       <div className={shellStyles["footer-main"]}>
         <div className={shellStyles["footer-identity"]}>
           <p className={`${uiStyles["eyebrow"]} ${shellStyles["footer-eyebrow"]}`}>Informasi organisasi</p>
@@ -195,7 +279,8 @@ export function SiteFooter() {
           , lisensi CC BY-SA 4.0.
         </p>
       </div>
-    </footer>
+      </footer>
+    </>
   );
 }
 
