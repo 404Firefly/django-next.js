@@ -122,14 +122,7 @@ export function SiteHeader() {
                 aria-current={isActive("/layanan") ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                Layanan
-              </Link>
-              <Link
-                className={shellStyles["nav-link"]}
-                href="/#program"
-                onClick={() => setMenuOpen(false)}
-              >
-                Program
+                Layanan dan Program
               </Link>
             </div>
           </details>

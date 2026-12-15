@@ -6,7 +6,7 @@ import uiStyles from "@/components/ui.module.css";
 
 import { useEffect, useState } from "react";
 import { AgendaItem } from "@/components/content-cards";
-import { ContentFeedback, EmptyState, PageIntro } from "@/components/ui";
+import { ContentFeedback, EmptyState } from "@/components/ui";
 import { apiGet, listItems, messageFromError } from "@/lib/api";
 import type { Agenda, ListResponse } from "@/lib/types";
 
@@ -40,28 +40,27 @@ export default function AgendaPageClient() {
 
   return (
     <div className={uiStyles["page-container"]}>
-      <PageIntro
-        eyebrow="Jadwal kegiatan"
-        title="Agenda"
-        description="Agenda yang akan datang dan kegiatan yang telah berlangsung."
-      />
       <ContentFeedback loading={loading} error={error} />
       {!loading && !error ? (
         <div className={agendaStyles["agenda-groups"]}>
-          <section>
-            <h2>Yang akan datang</h2>
+          <section className={agendaStyles["agenda-section"]}>
+            <div className={agendaStyles["agenda-section-heading"]}>
+              <h2>Yang akan datang</h2>
+            </div>
             {upcoming.length ? (
-              <div className={cardStyles["agenda-list"]}>
+              <div className={`${cardStyles["agenda-list"]} ${agendaStyles["agenda-upcoming"]}`}>
                 {upcoming.map((agenda) => <AgendaItem agenda={agenda} key={agenda.id} />)}
               </div>
             ) : (
               <EmptyState title="Belum ada agenda mendatang." />
             )}
           </section>
-          <section>
-            <h2>Sudah terlaksana</h2>
+          <section className={agendaStyles["agenda-section"]}>
+            <div className={agendaStyles["agenda-section-heading"]}>
+              <h2>Sudah terlaksana</h2>
+            </div>
             {completed.length ? (
-              <div className={cardStyles["agenda-list"]}>
+              <div className={`${cardStyles["agenda-list"]} ${agendaStyles["agenda-completed"]}`}>
                 {completed.map((agenda) => <AgendaItem agenda={agenda} key={agenda.id} />)}
               </div>
             ) : (

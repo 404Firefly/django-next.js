@@ -147,11 +147,10 @@ export default function HomePageClient() {
             ) : null}
 
             <section
-              className={`${cardStyles["section-block"]} ${homeStyles["program-anchor"]}`}
+              className={`${cardStyles["section-block"]} ${homeStyles["program-anchor"]} ${homeStyles["home-content-section"]}`}
               id="program"
             >
               <SectionTitle
-                eyebrow="Yang kami lakukan"
                 title="Layanan dan program"
                 href="/layanan"
                 linkText="Semua layanan"
@@ -167,10 +166,9 @@ export default function HomePageClient() {
               )}
             </section>
 
-            <section className={`${cardStyles["section-block"]} ${cardStyles["section-tint"]}`}>
+            <section className={`${cardStyles["section-block"]} ${cardStyles["section-tint"]} ${homeStyles["home-tint-section"]}`}>
               <div className={cardStyles["section-inner"]}>
                 <SectionTitle
-                  eyebrow="Cerita dan kabar"
                   title="Berita terbaru"
                   href="/berita"
                   linkText="Semua berita"
@@ -187,9 +185,8 @@ export default function HomePageClient() {
               </div>
             </section>
 
-            <section className={cardStyles["section-block"]}>
+            <section className={`${cardStyles["section-block"]} ${homeStyles["home-content-section"]}`}>
               <SectionTitle
-                eyebrow="Catat waktunya"
                 title="Agenda mendatang"
                 href="/agenda"
                 linkText="Lihat semua agenda"

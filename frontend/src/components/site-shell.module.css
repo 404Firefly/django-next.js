@@ -618,7 +618,7 @@
 
 @media (max-width: 680px) {
   .site-header {
-    min-height: 135px;
+    min-height: 96px;
     background-image: url("/topbar-orange-mobile-fixed.svg");
     background-size: 100% 135px;
     background-position: center -45px;

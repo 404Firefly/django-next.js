@@ -10,7 +10,10 @@ export class ApiError extends Error {
 }
 
 function apiBaseUrl(): string {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+  const baseUrl =
+    (typeof window === "undefined"
+      ? process.env.API_INTERNAL_URL?.trim()
+      : undefined) || process.env.NEXT_PUBLIC_API_URL?.trim();
   if (!baseUrl) {
     throw new Error("NEXT_PUBLIC_API_URL belum dikonfigurasi.");
   }

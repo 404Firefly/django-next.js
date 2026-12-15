@@ -46,11 +46,21 @@ export function NewsCard({ article }: { article: Berita }) {
 }
 
 export function AgendaItem({ agenda }: { agenda: Agenda }) {
+  const date = new Date(agenda.waktu_mulai);
+  const dateLabel = Number.isNaN(date.getTime())
+    ? { day: "-", month: "-", year: "-" }
+    : {
+        day: new Intl.DateTimeFormat("id-ID", { day: "numeric" }).format(date),
+        month: new Intl.DateTimeFormat("id-ID", { month: "short" }).format(date),
+        year: new Intl.DateTimeFormat("id-ID", { year: "numeric" }).format(date),
+      };
+
   return (
     <article className={cardStyles["agenda-item"]}>
       <div className={cardStyles["agenda-date"]}>
-        <span>{formatDate(agenda.waktu_mulai, { day: "numeric" })}</span>
-        <small>{formatDate(agenda.waktu_mulai, { month: "short", year: "numeric" })}</small>
+        <span>{dateLabel.day}</span>
+        <small>{dateLabel.month}</small>
+        <strong>{dateLabel.year}</strong>
       </div>
       <div className={cardStyles["agenda-copy"]}>
         <h3>{agenda.nama_kegiatan}</h3>

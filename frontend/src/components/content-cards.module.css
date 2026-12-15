@@ -1,12 +1,35 @@
+.page-title {
+  margin: 0 0 18px;
+  padding: 0 0 12px;
+  border-bottom: 2px solid #f0bf47;
+  color: #513a24;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+@media (min-width: 921px) {
+  .service-page {
+    width: min(1200px, calc(100% - 48px));
+    padding-top: 8px;
+  }
+
+  .service-page .page-title {
+    margin-bottom: 14px;
+  }
+}
+
 .section-block {
   width: min(1200px, calc(100% - 48px));
-  margin: 100px auto 0;
+  margin: 64px auto 0;
 }
 
 .section-tint {
   width: 100%;
   overflow: hidden;
-  padding: 76px 0 82px;
+  padding: 52px 0 58px;
   border-radius: 34px;
   background:
     radial-gradient(circle at 8% 12%, rgba(255, 255, 255, 0.62), transparent 25%),
@@ -23,7 +46,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .section-title h2 {
@@ -44,21 +67,21 @@
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 18px;
 }
 
 .content-card {
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid #eedba9;
   border-radius: 21px;
-  background: white;
-  box-shadow: 0 7px 22px rgba(27, 55, 45, 0.035);
+  background: #fffaf0;
+  box-shadow: 0 7px 22px rgba(145, 96, 30, 0.055);
   transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .content-card:hover,
 .content-card:focus-within {
-  box-shadow: var(--shadow);
+  box-shadow: 0 14px 30px rgba(145, 96, 30, 0.11);
   transform: translateY(-4px);
 }
 
@@ -70,7 +93,7 @@
 .card-image {
   width: 100%;
   height: 230px;
-  background: linear-gradient(145deg, #e1ebe3, #f1e8d8);
+  background: linear-gradient(145deg, #fff7e6, #f3d9a3);
   object-fit: cover;
   transition: transform 300ms ease;
 }
@@ -94,7 +117,7 @@
 
 .card-body h3 {
   margin: 0 0 9px;
-  color: var(--green-deep);
+  color: #513a24;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 22px;
   font-weight: 500;
@@ -118,7 +141,7 @@
 
 .agenda-list {
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
 
 .agenda-item {
@@ -126,53 +149,80 @@
   grid-template-columns: 92px 1fr;
   gap: 20px;
   padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 17px;
+  border: 1px solid #eedba9;
+  border-radius: 18px;
   background: white;
+  box-shadow: 0 6px 18px rgba(145, 96, 30, 0.055);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.agenda-item:hover {
+  border-color: #e5af2f;
+  box-shadow: 0 14px 30px rgba(145, 96, 30, 0.11);
+  transform: translateY(-2px);
 }
 
 .agenda-date {
   display: grid;
   align-content: start;
   justify-items: center;
-  padding: 8px;
-  border-radius: 13px;
-  background: var(--green-soft);
-  color: var(--green);
+  min-height: 92px;
+  align-content: center;
+  padding: 9px 6px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5bd45, #df9622);
+  color: #513a24;
   line-height: 1.2;
 }
 
 .agenda-date span {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 29px;
+  font-weight: 700;
 }
 
 .agenda-date small {
   margin-top: 5px;
   font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.agenda-date strong {
+  margin-top: 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
 .agenda-copy h3 {
   margin: 0 0 4px;
-  color: var(--green-deep);
+  color: #513a24;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 21px;
   font-weight: 500;
+  line-height: 1.25;
 }
 
 .agenda-copy p {
-  margin: 3px 0;
+  margin: 5px 0;
   color: var(--muted);
   font-size: 13px;
+  line-height: 1.55;
+}
+
+.agenda-copy p:nth-of-type(1) {
+  color: #b66a38;
+  font-weight: 800;
 }
 
 .leader-card {
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid #eedba9;
   border-radius: 17px;
-  background: var(--white);
-  box-shadow: 0 8px 24px rgba(27, 55, 45, 0.04);
+  background: #fffaf0;
+  box-shadow: 0 8px 24px rgba(145, 96, 30, 0.055);
 }
 
 .leader-card .card-image {
@@ -185,7 +235,7 @@
 
 .leader-copy h3 {
   margin: 0;
-  color: var(--green);
+  color: #513a24;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
   font-weight: 500;
@@ -197,19 +247,39 @@
   font-size: 12px;
 }
 
+@media (max-width: 920px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .section-block {
+    margin-top: 42px;
+  }
+
+  .section-tint {
+    padding: 42px 0 46px;
+  }
+}
+
 @media (max-width: 680px) {
+  .page-title {
+    margin-bottom: 12px;
+    font-size: 32px;
+  }
+
   .section-block,
 .section-inner {
     width: calc(100% - 36px);
   }
 
   .section-block {
-    margin-top: 60px;
+    margin-top: 28px;
   }
 
   .section-tint {
     width: 100%;
-    padding: 48px 0 54px;
+    padding: 32px 0 36px;
     border-radius: 24px;
   }
 
@@ -217,7 +287,7 @@
     align-items: flex-start;
     flex-direction: column;
     gap: 7px;
-    margin-bottom: 19px;
+    margin-bottom: 14px;
   }
 
   .section-title h2 {
@@ -226,7 +296,7 @@
 
   .card-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
 
   .card-image {
@@ -263,5 +333,36 @@
 
   .section-title h2 {
     font-size: 29px;
+  }
+
+  .agenda-item {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .agenda-date {
+    min-height: 78px;
+    border-radius: 11px;
+  }
+
+  .agenda-date span {
+    font-size: 21px;
+  }
+
+  .agenda-date small {
+    font-size: 8px;
+  }
+
+  .agenda-date strong {
+    font-size: 12px;
+  }
+
+  .agenda-copy h3 {
+    font-size: 18px;
+  }
+
+  .agenda-copy p {
+    font-size: 12px;
   }
 }

@@ -110,11 +110,16 @@ API lokal berada di `http://127.0.0.1:8000/api/`, dokumentasi di
 `http://127.0.0.1:8000/api/docs/`, dan Django Admin di
 `http://127.0.0.1:8000/admin/`.
 
-Management command tersedia, tetapi `seed_data` **sengaja belum mengisi data**:
+Command `seed_data` mengisi data demo TK Aisyiyah 1 Makamhaji untuk pengujian.
+Tidak dianggap sebagai data resmi atau pengganti verifikasi organisasi:
 
 ```powershell
 uv run --env-file .env python manage.py seed_data
+uv run --env-file .env python manage.py seed_data --clear
 ```
+
+Opsi `--clear` menghapus konten demo lama beserta pesan, formulir, tautan,
+agenda, berita, layanan, pengurus, dan profil sebelum mengisi ulang data demo.
 
 Command tersebut berhenti dengan `CommandError` sampai dataset organisasi yang
 riil dan terverifikasi beserta sumber serta izin medianya tersedia. Jangan
@@ -411,10 +416,11 @@ tetapi belum ada uji koneksi PostgreSQL/deployment. Sebelum rilis:
 6. isi data organisasi yang terverifikasi dan izin/kredit media;
 7. konfigurasi SMTP hanya jika notifikasi email memang akan dikembangkan.
 
-Belum diimplementasikan atau belum tersedia: dataset/seed data riil,
-object storage, pengiriman email pesan kontak, endpoint logout/revokasi JWT,
-deployment, domain HTTPS, dan uji PostgreSQL/production. Command `seed_data`
-menolak membuat data contoh sampai bahan terverifikasi disediakan.
+Belum diimplementasikan atau belum tersedia: dataset/seed data riil yang
+sudah diverifikasi beserta bukti izin, object storage, pengiriman email pesan
+kontak, endpoint logout/revokasi JWT, deployment, domain HTTPS, dan uji
+PostgreSQL/production. `seed_data` saat ini hanya menyediakan data demo untuk
+pengujian dan tidak boleh dianggap sebagai data organisasi resmi.
 
 ## 15. Riwayat audit dan perbaikan
 

@@ -1,8 +1,34 @@
+.page-title {
+  margin: 0 0 18px;
+  padding: 0 0 12px;
+  border-bottom: 2px solid #f0bf47;
+  color: #513a24;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
 .search-form {
   display: flex;
   max-width: 650px;
   gap: 10px;
-  margin: 0 auto 27px;
+  margin: 0 0 20px;
+}
+
+.search-button {
+  min-height: 48px;
+  border: 1px solid #df9622;
+  border-radius: 999px;
+  background: #df9622;
+  color: #513a24;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.search-button:hover {
+  background: #f0b43d;
 }
 
 .pagination {
@@ -20,21 +46,31 @@
   height: 40px;
   place-items: center;
   padding: 0 12px;
-  border: 1px solid var(--line);
+  border: 1px solid #eedba9;
   border-radius: 12px;
-  color: var(--green);
+  color: #513a24;
   font-size: 13px;
 }
 
 .pagination .is-current {
-  border-color: var(--green);
-  background: var(--green);
-  color: white;
+  border-color: #df9622;
+  background: #df9622;
+  color: #513a24;
 }
 
 @media (max-width: 680px) {
+  .page-title {
+    margin-bottom: 12px;
+    font-size: 32px;
+  }
 
   .search-form {
     flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .search-button {
+    width: 100%;
   }
 }

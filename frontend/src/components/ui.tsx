@@ -27,7 +27,7 @@ export function SectionTitle({
   href,
   linkText,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   href?: string;
   linkText?: string;
@@ -35,7 +35,7 @@ export function SectionTitle({
   return (
     <div className={cardStyles["section-title"]}>
       <div>
-        <p className={uiStyles["eyebrow"]}>{eyebrow}</p>
+        {eyebrow ? <p className={uiStyles["eyebrow"]}>{eyebrow}</p> : null}
         <h2>{title}</h2>
       </div>
       {href && linkText ? (

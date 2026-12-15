@@ -171,7 +171,15 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin: 0 auto;
-  padding: 22px 0 0;
+  padding: 12px 0 0;
+}
+
+.home-content-section {
+  margin-top: 48px;
+}
+
+.home-tint-section {
+  padding: 48px 0 52px;
 }
 
 .stat-item {
@@ -204,6 +212,18 @@
     margin-top: -45px;
   }
 
+  .stats-strip {
+    padding-top: 10px;
+  }
+
+  .home-content-section {
+    margin-top: 36px;
+  }
+
+  .home-tint-section {
+    padding: 38px 0 42px;
+  }
+
 .hero-art {
   height: clamp(500px, 68vh, 600px);
 
@@ -226,6 +246,7 @@
 @media (max-width: 680px) {
   .stats-strip {
     width: calc(100% - 36px);
+    padding: 10px 0 0;
   }
 
   .hero-section {
@@ -266,7 +287,7 @@
   }
 
   .hero-description {
-    font-size: 14px;
+    display: none;
   }
 
   .hero-actions {
@@ -279,7 +300,7 @@
   }
 
   .stats-strip {
-    padding: 18px 0;
+    padding: 10px 0 0;
   }
 
   .stat-item {
@@ -293,6 +314,14 @@
   .stat-item span {
     font-size: 10px;
     line-height: 1.35;
+  }
+
+  .home-content-section {
+    margin-top: 28px;
+  }
+
+  .home-tint-section {
+    padding: 32px 0 36px;
   }
 }
 
@@ -316,6 +345,7 @@
   .stats-strip {
     grid-template-columns: 1fr;
     gap: 8px;
+    padding-top: 8px;
   }
 
   .stat-item {

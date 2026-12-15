@@ -229,6 +229,70 @@ docker compose up --build
 
 ## Bagian D — Deployment dan domain
 
+### Status persiapan proyek
+
+Hasil audit kode dan pengecekan lokal saat ini:
+
+| Area | Status | Bukti/catatan |
+|---|---|---|
+| Backend A | Sebagian siap | 29 test Django lulus, migration check dan system check bersih, endpoint, JWT, DRF, admin, CORS, dan OpenAPI tersedia. |
+| Data riil A1/A4/A5 | Belum siap | `seed_data` kini menyediakan data demo TK Aisyiyah 1 Makamhaji untuk uji coba. Data resmi, sumber, dan izin media masih harus diverifikasi. |
+| Frontend B | Siap untuk integrasi | Next.js App Router, halaman publik/dashboard, session storage token, loading/error, validasi kontak, dan build/lint/type-check telah tersedia. |
+| Docker C | Siap diuji lokal | Compose memvalidasi tiga service, PostgreSQL 17, volume database/media, migrasi otomatis, dan dua Dockerfile tersedia. |
+| Deployment/domain D | Belum diterapkan | Belum ada URL produksi, registrar/domain aktif, kredensial platform, database cloud, atau object storage permanen. |
+
+Status di atas wajib diperbarui setelah data riil disiapkan dan deployment benar-benar aktif.
+
+### Rencana deployment yang direkomendasikan
+
+Tanpa mengambil bonus AWS/GCP, susunan non-bonus yang sederhana dan teruji untuk proyek ini adalah:
+
+| Komponen | Platform awal | Alasan |
+|---|---|---|
+| Frontend Next.js | Vercel | Dukungan bawaan Next.js App Router, HTTPS, dan custom domain. |
+| Backend Django | Render Web Service | Menjalankan Dockerfile backend, environment variable, Gunicorn, dan health/redeploy yang sederhana. |
+| Database PostgreSQL | Neon atau Supabase | PostgreSQL terpisah dari layanan backend agar data tetap bertahan saat redeploy. |
+| Media permanen | Supabase Storage/S3 atau Cloudinary | Gambar unggah tidak boleh tetap pada filesystem container; pilih satu layanan dan konfigurasi `django-storages`/secret hanya melalui environment. |
+| Domain | `.my.id` atau `.web.id` milik salah satu anggota | Membuat subdomain proyek pribadi untuk frontend dengan HTTPS; tidak boleh meniru domain resmi organisasi. |
+
+URL dan nama aktual harus diisi dari hasil pendaftaran; belum ada nilai yang boleh dianggap selesai pada tahap persiapan ini.
+
+#### Langkah persiapan sebelum membuat service
+
+1. Selesaikan identitas organisasi, tabel sumber data, nama pengurus pemberi izin, dan kredit foto.
+2. Isi `seed_data` hanya dengan data yang telah diverifikasi, lalu uji pada database PostgreSQL atau Docker bersih.
+3. Pilih satu database cloud dan satu penyimpanan media permanen.
+4. Daftarkan domain pribadi untuk minimal satu tahun dan pastikan tetap aktif sampai penilaian selesai.
+5. Siapkan environment variable produksi untuk backend dan frontend; jangan menaruh nilainya di Git.
+6. Pasang custom domain frontend pada platform pilihan, lalu buat record DNS dari instruksi platform.
+7. Pastikan backend publik dipasang sebagai API HTTPS. API pada subdomain sendiri adalah bonus dan tidak diwajibkan.
+
+#### DNS yang harus dicatat saat deployment
+
+| Nama | Jenis | Nilai/tujuan | Status |
+|---|---|---|---|
+| `prm-sukamaju.<domain>` | CNAME | Target yang diberikan Vercel/Render/Railway | Belum dikonfigurasi |
+| `api.prm-sukamaju.<domain>` | CNAME | Target backend Render/Railway | Opsional/bonus |
+| TXT/CAA/record verifikasi | Sesuai registrar/platform | Verifikasi kepemilikan atau domain | Menunggu setup platform |
+
+Ganti nama domain contoh di tabel ini dengan nama domain pribadi yang benar-benar didaftarkan. Jangan menulis token verifikasi atau secret DNS ke README.
+
+#### Environment variable produksi
+
+Backend wajib memakai:
+
+| Variabel | Pengaturan produksi |
+|---|---|
+| `SECRET_KEY` | Secret acak kuat, hanya di dashboard platform |
+| `DEBUG` | `False` |
+| `ALLOWED_HOSTS` | Hostname API produksi dan host internal bila diperlukan |
+| `CSRF_TRUSTED_ORIGINS` | URL API lengkap dengan `https://` |
+| `CORS_ALLOWED_ORIGINS` | Hanya origin frontend produksi dan `http://localhost:3000` untuk pengembangan |
+| `DATABASE_URL` | URL PostgreSQL cloud |
+| Variabel storage | Kredensial Supabase Storage/S3/Cloudinary yang dipilih |
+
+Frontend Next.js wajib memiliki `NEXT_PUBLIC_API_URL` untuk request browser dan `API_INTERNAL_URL` untuk Server Component dalam Docker/internal network. Kedua nilai tidak boleh berisi secret.
+
 ### D1. Platform
 
 Pilihan platform **sama seperti Tugas 1**. Lihat catatan tiap platform dan database di README Tugas 1.
@@ -408,7 +472,7 @@ npm run dev
 
 Frontend tersedia di `http://localhost:3000`. Variabel `NEXT_PUBLIC_API_URL` di `frontend/.env.local` harus menunjuk ke base API, misalnya `http://127.0.0.1:8000/api`. Untuk origin frontend selain `http://localhost:3000`, sesuaikan `CORS_ALLOWED_ORIGINS` di konfigurasi backend.
 
-> **Data awal:** `backend/website/management/commands/seed_data.py` saat ini menolak membuat data contoh. Isi profil, layanan, pengurus, berita, agenda, dan tautan melalui Django Admin/API menggunakan informasi riil yang telah diverifikasi. Command seed riil dan media belum dapat diselesaikan sebelum sumber data serta izin gambar tersedia.
+> **Data demo:** `backend/website/management/commands/seed_data.py` mengisi data contoh TK Aisyiyah 1 Makamhaji untuk pengujian. Jalankan `uv run python manage.py seed_data` atau tambahkan `--clear` untuk menghapus dan mengisi ulang konten demo. Data ini tidak boleh dianggap sebagai data resmi. Sebelum produksi, ganti dengan data terverifikasi beserta sumber dan izin.
 
 ### Halaman dan endpoint frontend
 
@@ -458,8 +522,8 @@ Compose membaca `backend/.env.example` dan, jika ada, menimpa nilainya dengan
 ganti dengan secret yang kuat sebelum memakai konfigurasi ini di lingkungan
 yang dapat diakses pihak lain. `NEXT_PUBLIC_API_URL` frontend ditanam pada saat
 image dibangun; untuk URL lain, set nilainya saat menjalankan `docker compose`.
-Data awal `seed_data` tetap tidak tersedia sampai dataset riil terverifikasi
-beserta izin medianya disiapkan.
+Command `seed_data` saat ini hanya memuat data demo untuk pengujian;
+dataset riil beserta izin medianya masih harus disiapkan sebelum produksi.
 
 Perintah operasional:
 

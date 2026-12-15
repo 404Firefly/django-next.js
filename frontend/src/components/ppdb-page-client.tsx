@@ -6,7 +6,7 @@ import uiStyles from "@/components/ui.module.css";
 import { useEffect, useState } from "react";
 import { apiGet, listItems, messageFromError } from "@/lib/api";
 import type { Formulir, ListResponse } from "@/lib/types";
-import { ContentFeedback, EmptyState, PageIntro } from "@/components/ui";
+import { ContentFeedback, EmptyState } from "@/components/ui";
 
 export default function PpdbPageClient() {
   const [forms, setForms] = useState<Formulir[]>([]);
@@ -41,11 +41,7 @@ export default function PpdbPageClient() {
 
   return (
     <div className={uiStyles["page-container"]}>
-      <PageIntro
-        eyebrow="Penerimaan Peserta Didik Baru"
-        title="PPDB"
-        description="Informasi pendaftaran dan tautan formulir resmi yang dipublikasikan oleh pengelola."
-      />
+      <h1 className={ppdbStyles["page-title"]}>PPDB</h1>
 
       <div className={ppdbStyles["ppdb-note"]} role="note">
         Halaman ini menampilkan tautan formulir PPDB aktif dari sistem pengelola.
@@ -55,7 +51,6 @@ export default function PpdbPageClient() {
 
       <div className={ppdbStyles["ppdb-grid"]}>
         <section className={ppdbStyles["ppdb-panel"]} aria-labelledby="ppdb-panduan">
-          <p className={uiStyles["eyebrow"]}>Panduan</p>
           <h2 id="ppdb-panduan">Sebelum mengisi formulir</h2>
           <ol className={ppdbStyles["ppdb-steps"]}>
             <li>Pilih tautan formulir PPDB aktif yang tersedia.</li>
@@ -71,7 +66,6 @@ export default function PpdbPageClient() {
         </section>
 
         <section className={ppdbStyles["ppdb-panel"]} aria-labelledby="ppdb-formulir">
-          <p className={uiStyles["eyebrow"]}>Pendaftaran</p>
           <h2 id="ppdb-formulir">Formulir PPDB</h2>
           <ContentFeedback
             loading={loading}
@@ -91,7 +85,7 @@ export default function PpdbPageClient() {
                   <h3>{form.judul}</h3>
                   {form.deskripsi ? <p>{form.deskripsi}</p> : null}
                   <a
-                    className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`}
+                    className={`${uiStyles["button"]} ${ppdbStyles["form-button"]}`}
                     href={form.url}
                     target="_blank"
                     rel="noopener noreferrer"

@@ -2,15 +2,15 @@
   width: min(850px, calc(100% - 48px));
   margin: 0 auto;
   padding: 42px 44px 48px;
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  background: white;
-  box-shadow: var(--soft-shadow);
+  border: 1px solid #efdba9;
+  border-radius: 24px;
+  background: #fffaf0;
+  box-shadow: 0 12px 36px rgba(145, 96, 30, 0.08);
 }
 
 .content-detail h1 {
   margin: 10px 0 16px;
-  color: var(--green-deep);
+  color: #513a24;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(36px, 5vw, 56px);
   font-weight: 500;
@@ -30,7 +30,7 @@
   max-height: 500px;
   margin-bottom: 28px;
   border-radius: 20px;
-  background: var(--green-soft);
+  background: #fff4da;
   object-fit: cover;
 }
 
@@ -45,6 +45,7 @@
 
   .content-detail {
     width: calc(100% - 36px);
+    margin-top: 18px;
     padding: 29px 20px 34px;
     border-radius: 20px;
   }

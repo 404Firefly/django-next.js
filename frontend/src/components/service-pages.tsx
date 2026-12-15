@@ -6,7 +6,7 @@ import uiStyles from "@/components/ui.module.css";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PageIntro, ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
+import { ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
 import { ServiceCard } from "@/components/content-cards";
 import { apiGet, listItems, messageFromError } from "@/lib/api";
 import type { Layanan, ListResponse } from "@/lib/types";
@@ -34,12 +34,8 @@ export function ServiceListPage() {
   }, []);
 
   return (
-    <div className={uiStyles["page-container"]}>
-      <PageIntro
-        eyebrow="Apa yang kami lakukan"
-        title="Layanan dan program"
-        description="Program yang dipublikasikan oleh pengelola organisasi."
-      />
+    <div className={`${uiStyles["page-container"]} ${cardStyles["service-page"]}`}>
+      <h1 className={cardStyles["page-title"]}>Layanan dan program</h1>
       <ContentFeedback loading={loading} error={error} />
       {!loading && !error && services.length === 0 ? (
         <EmptyState title="Belum ada layanan yang dipublikasikan." />
@@ -108,7 +104,6 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
         <>
           <p className={uiStyles["eyebrow"]}><Link href="/layanan">Layanan / Program</Link></p>
           <h1>{service.nama}</h1>
-          {service.ringkasan ? <p className={detailStyles["detail-meta"]}>{service.ringkasan}</p> : null}
           {service.gambar ? (
             <RemoteImage src={service.gambar} alt={service.nama} className={detailStyles["detail-cover"]} />
           ) : null}

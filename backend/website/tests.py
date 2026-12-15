@@ -8,7 +8,6 @@ from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.management import call_command
-from django.core.management.base import CommandError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
@@ -470,11 +469,17 @@ class AdminAPITest(APITestCase):
 
 
 class SeedDataCommandTest(APITestCase):
-    def test_seed_command_refuses_unverified_example_data(self):
-        with self.assertRaises(CommandError):
-            call_command("seed_data")
+    def test_seed_command_loads_demo_profile_and_content(self):
+        call_command("seed_data")
 
-        self.assertEqual(Profil.objects.count(), 0)
+        self.assertEqual(
+            Profil.objects.filter(
+                nama="TK Aisyiyah 1 Makamhaji",
+            ).count(),
+            1,
+        )
+        self.assertGreaterEqual(Layanan.objects.count(), 4)
+        self.assertGreaterEqual(Berita.objects.count(), 6)
 
 
 class LoginThrottleTest(APITestCase):

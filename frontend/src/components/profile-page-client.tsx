@@ -5,7 +5,7 @@ import profileStyles from "@/components/profile-page-client.module.css";
 import uiStyles from "@/components/ui.module.css";
 
 import { useEffect, useState } from "react";
-import { PageIntro, ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
+import { ContentFeedback, EmptyState, RemoteImage } from "@/components/ui";
 import { apiGet, listItems, messageFromError } from "@/lib/api";
 import type { ListResponse, Pengurus, Profil } from "@/lib/types";
 
@@ -48,11 +48,7 @@ export default function ProfilePageClient() {
 
   return (
     <div className={uiStyles["page-container"]}>
-      <PageIntro
-        eyebrow="Tentang organisasi"
-        title={profile?.nama || "Profil organisasi"}
-        description={profile?.tagline || "Informasi profil dan kegiatan organisasi."}
-      />
+      <h1 className={profileStyles["page-title"]}>{profile?.nama || "Profil organisasi"}</h1>
       <ContentFeedback loading={loading} error={error} />
       {profile ? (
         <>

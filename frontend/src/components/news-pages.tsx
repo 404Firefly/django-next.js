@@ -74,11 +74,7 @@ export function NewsListing({
 
   return (
     <div className={uiStyles["page-container"]}>
-      <header className={uiStyles["page-intro"]}>
-        <p className={uiStyles["eyebrow"]}>Cerita dan kabar</p>
-        <h1>Berita</h1>
-        <p className={uiStyles["page-description"]}>Kabar terbaru yang dipublikasikan oleh pengelola.</p>
-      </header>
+      <h1 className={newsStyles["page-title"]}>Berita</h1>
       <form className={newsStyles["search-form"]} onSubmit={submitSearch} role="search">
         <label className={uiStyles["visually-hidden"]} htmlFor="news-search">Cari berita</label>
         <input
@@ -89,7 +85,7 @@ export function NewsListing({
           placeholder="Cari berita…"
           value={draftQuery}
         />
-        <button className={`${uiStyles["button"]} ${uiStyles["button-primary"]}`} type="submit">Cari berita</button>
+        <button className={`${uiStyles["button"]} ${newsStyles["search-button"]}`} type="submit">Cari berita</button>
       </form>
       <ContentFeedback loading={loading} error={error} onRetry={retryLoad} />
       {result && result.results.length ? (
