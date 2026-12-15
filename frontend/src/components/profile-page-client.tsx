@@ -23,6 +23,8 @@ export default function ProfilePageClient() {
     ])
       .then(([nextProfile, nextLeaders]) => {
         if (!active) return;
+        console.log("Gambar profil:", nextProfile.gambar_utama);
+        console.log("Foto pengurus:", nextLeaders);
         setProfile(nextProfile);
         setLeaders(listItems(nextLeaders));
       })
