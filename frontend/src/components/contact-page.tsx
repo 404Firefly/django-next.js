@@ -11,7 +11,7 @@ import {
   messageFromError,
 } from "@/lib/api";
 import type { PesanMasuk, Profil } from "@/lib/types";
-import { ContentFeedback, PageIntro } from "@/components/ui";
+import { ContentFeedback } from "@/components/ui";
 
 interface ContactValues {
   nama: string;
@@ -87,15 +87,10 @@ export default function ContactPage() {
 
   return (
     <div className={uiStyles["page-container"]}>
-      <PageIntro
-        eyebrow="Hubungi kami"
-        title="Kontak"
-        description="Kirim pertanyaan melalui formulir. Pesan akan diterima oleh pengelola."
-      />
       <ContentFeedback loading={profileLoading} error={profileError} />
       <div className={contactStyles["contact-grid"]}>
         <aside className={contactStyles["contact-panel"]}>
-          <p className={uiStyles["eyebrow"]}>Informasi resmi</p>
+          <p className={uiStyles["eyebrow"]}>Informasi terkait </p>
           <h2>{profile?.nama_singkat || profile?.nama || "Kontak organisasi"}</h2>
           {profile?.alamat ? <p><strong>Alamat</strong><br />{profile.alamat}</p> : null}
           {profile?.jam_layanan ? <p><strong>Jam layanan</strong><br />{profile.jam_layanan}</p> : null}
@@ -108,7 +103,7 @@ export default function ContactPage() {
           ) : null}
         </aside>
 
-        <form className={uiStyles["panel"]} onSubmit={submit} noValidate>
+        <form className={`${uiStyles["panel"]} ${contactStyles["message-form"]}`} onSubmit={submit} noValidate>
           <h2>Kirim pesan</h2>
           {success ? (
             <p className={uiStyles["success-message"]} role="status">

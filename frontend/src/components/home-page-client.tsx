@@ -29,6 +29,16 @@ export default function HomePageClient() {
   const [data, setData] = useState<HomeData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeHeroImage, setActiveHeroImage] = useState(0);
+  const heroImages = ["/hero1.webp", "/hero2.webp"];
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveHeroImage((current) => (current + 1) % heroImages.length);
+    }, 5000);
+
+    return () => window.clearInterval(interval);
+  }, [heroImages.length]);
 
   const reload = useCallback(() => {
     setLoading(true);
@@ -95,14 +105,18 @@ export default function HomePageClient() {
           <>
             <section className={homeStyles["hero-section"]}>
               <div className={homeStyles["hero-art"]}>
-                <Image
-                  className={homeStyles["hero-image"]}
-                  src="/gambarhero1.png"
-                  alt={`Kegiatan ${profile.nama}`}
-                  fill
-                  priority
-                  sizes="100vw"
-                />
+                {heroImages.map((src, index) => (
+                  <Image
+                    key={src}
+                    className={`${homeStyles["hero-image"]}${index === activeHeroImage ? ` ${homeStyles["is-active"]}` : ""}`}
+                    src={src}
+                    alt={`Kegiatan ${profile.nama}`}
+                    fill
+                    priority={index === 0}
+                    sizes="100vw"
+                    aria-hidden={index !== activeHeroImage}
+                  />
+                ))}
               </div>
               <div className={homeStyles["hero-copy"]}>
                 <div className={homeStyles["hero-meta-row"]}>
@@ -200,6 +214,34 @@ export default function HomePageClient() {
               ) : (
                 <EmptyState title="Belum ada agenda mendatang." />
               )}
+            </section>
+
+            <section className={homeStyles["contact-banner"]} aria-labelledby="home-contact-title">
+              <div className={homeStyles["contact-banner-cloud"]} aria-hidden="true">
+                <Image
+                  src="/awan-tersenyum.svg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 680px) 180px, 280px"
+                />
+              </div>
+              <div className={homeStyles["contact-banner-content"]}>
+                <p className={uiStyles["eyebrow"]}>Kirim pertanyaan</p>
+                <h2 id="home-contact-title">Hubungi Kami</h2>
+                <p>Silahkan hubungi kami jika Anda membutuhkan informasi atau bantuan.</p>
+                <Link className={homeStyles["contact-banner-link"]} href="/kontak">
+                  <span>Hubungi kami</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+              <div className={homeStyles["contact-banner-kids"]} aria-hidden="true">
+                <Image
+                  src="/anak-laki-laki-tk.svg"
+                  alt=""
+                  fill
+                  sizes="(max-width: 680px) 220px, 360px"
+                />
+              </div>
             </section>
           </>
         ) : null}
