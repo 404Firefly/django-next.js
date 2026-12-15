@@ -50,7 +50,7 @@ export function readTokens(): AuthTokens | null {
 }
 
 async function refreshAccessToken(refresh: string): Promise<string> {
-  const response = await fetch(apiUrl("auth/token/refresh/"), {
+  const response = await fetch(apiUrl("api/auth/token/refresh/"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refresh }),
