@@ -69,7 +69,7 @@ export default function ContactPage() {
     setFieldErrors({});
 
     try {
-      await apiPost<PesanMasuk>("pesan/", values);
+      await apiPost<PesanMasuk>("api/pesan/", values);
       setValues(emptyValues);
       setSuccess(true);
     } catch (reason) {
