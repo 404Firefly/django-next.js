@@ -23,7 +23,7 @@ export default function PpdbPageClient() {
   useEffect(() => {
     let active = true;
 
-    apiGet<ListResponse<Formulir>>("formulir/?search=PPDB")
+    apiGet<ListResponse<Formulir>>("api/formulir/?search=PPDB")
       .then((response) => {
         if (active) setForms(listItems(response));
       })

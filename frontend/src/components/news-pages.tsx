@@ -36,7 +36,7 @@ export function NewsListing({
     let active = true;
     const params = new URLSearchParams({ page: String(page) });
     if (query) params.set("search", query);
-    apiGet<Paginated<Berita>>(`berita/?${params.toString()}`)
+    apiGet<Paginated<Berita>>(`api/berita/?${params.toString()}`)
       .then((response) => {
         if (active) setResult(response);
       })
@@ -124,7 +124,7 @@ export function NewsDetailPage({ slug }: { slug: string }) {
     let active = true;
     Promise.all([
       apiGet<Berita>(`berita/${encodeURIComponent(slug)}/`),
-      apiGet<Paginated<Berita>>("berita/?page_size=6"),
+      apiGet<Paginated<Berita>>("api/berita/?page_size=6"),
     ])
       .then(([nextArticle, relatedPage]) => {
         if (!active) return;

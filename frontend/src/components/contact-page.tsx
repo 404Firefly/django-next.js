@@ -46,7 +46,7 @@ export default function ContactPage() {
 
   useEffect(() => {
     let active = true;
-    apiGet<Profil>("profil/")
+    apiGet<Profil>("api/profil/")
       .then((result) => {
         if (active) setProfile(result);
       })

@@ -18,8 +18,8 @@ export default function ProfilePageClient() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      apiGet<Profil>("profil/"),
-      apiGet<ListResponse<Pengurus>>("pengurus/"),
+      apiGet<Profil>("api/profil/"),
+      apiGet<ListResponse<Pengurus>>("api/pengurus/"),
     ])
       .then(([nextProfile, nextLeaders]) => {
         if (!active) return;

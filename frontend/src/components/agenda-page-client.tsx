@@ -19,9 +19,9 @@ export default function AgendaPageClient() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      apiGet<ListResponse<Agenda>>("agenda/?waktu=akan-datang"),
-      apiGet<ListResponse<Agenda>>("agenda/?waktu=selesai"),
-    ])
+      apiGet<ListResponse<Agenda>>("api/agenda/?waktu=akan-datang"),
+      apiGet<ListResponse<Agenda>>("api/agenda/?waktu=selesai"),
+      ])
       .then(([nextUpcoming, nextCompleted]) => {
         if (!active) return;
         setUpcoming(listItems(nextUpcoming));

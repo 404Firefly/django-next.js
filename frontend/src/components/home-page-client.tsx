@@ -44,10 +44,10 @@ export default function HomePageClient() {
     setLoading(true);
     setError(null);
     Promise.all([
-      apiGet<Profil>("profil/"),
-      apiGet<ListResponse<Layanan>>("layanan/"),
-      apiGet<ListResponse<Berita>>("berita/"),
-      apiGet<ListResponse<Agenda>>("agenda/?waktu=akan-datang"),
+      apiGet<Profil>("api/profil/"),
+      apiGet<ListResponse<Layanan>>("api/layanan/"),
+      apiGet<ListResponse<Berita>>("api/berita/"),
+      apiGet<ListResponse<Agenda>>("api/agenda/?waktu=akan-datang"),
     ])
       .then(([profile, servicesResponse, newsResponse, agendaResponse]) => {
         setData({
@@ -64,10 +64,10 @@ export default function HomePageClient() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      apiGet<Profil>("profil/"),
-      apiGet<ListResponse<Layanan>>("layanan/"),
-      apiGet<ListResponse<Berita>>("berita/"),
-      apiGet<ListResponse<Agenda>>("agenda/?waktu=akan-datang"),
+      apiGet<Profil>("api/profil/"),
+      apiGet<ListResponse<Layanan>>("api/layanan/"),
+      apiGet<ListResponse<Berita>>("api/berita/"),
+      apiGet<ListResponse<Agenda>>("api/agenda/?waktu=akan-datang"),
     ])
       .then(([profile, servicesResponse, newsResponse, agendaResponse]) => {
         if (!active) return;

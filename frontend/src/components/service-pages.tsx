@@ -18,7 +18,7 @@ export function ServiceListPage() {
 
   useEffect(() => {
     let active = true;
-    apiGet<ListResponse<Layanan>>("layanan/")
+    apiGet<ListResponse<Layanan>>("api/layanan/")
       .then((response) => {
         if (active) setServices(listItems(response));
       })
@@ -57,7 +57,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
 
   useEffect(() => {
     let active = true;
-    apiGet<Layanan>(`layanan/${encodeURIComponent(slug)}/`)
+    apiGet<Layanan>(`api/layanan/${encodeURIComponent(slug)}/`)
       .then((result) => {
         if (active) setService(result);
       })

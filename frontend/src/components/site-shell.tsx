@@ -34,7 +34,7 @@ export function SiteHeader() {
 
   useEffect(() => {
     let active = true;
-    apiGet<Profil>("profil/")
+    apiGet<Profil>("api/profil/")
       .then((profile) => {
         if (active && profile.nama_singkat) setName(profile.nama_singkat);
         else if (active && profile.nama) setName(profile.nama);
@@ -185,7 +185,7 @@ export function SiteFooter() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      apiGet<Profil>("profil/"),
+      apiGet<Profil>("api/profil/"),
       apiGet<ListResponse<TautanTerkait>>("tautan/"),
     ])
       .then(([nextProfile, nextLinks]) => {
