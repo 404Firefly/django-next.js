@@ -30,8 +30,8 @@ const blankNews: NewsForm = {
 
 function requestDashboardData() {
   return Promise.all([
-    adminListAll<Berita>("kelola/berita/"),
-    adminListAll<PesanMasuk>("kelola/pesan/"),
+    adminListAll<Berita>("api/kelola/berita/"),
+    adminListAll<PesanMasuk>("api/kelola/pesan/"),
   ]);
 }
 
@@ -149,7 +149,7 @@ export default function ManageDashboard() {
 
     try {
       await adminRequest<Berita>(
-        editing ? `kelola/berita/${editing}/` : "kelola/berita/",
+        editing ? `api/kelola/berita/${editing}/` : "api/kelola/berita/",
         { method: editing ? "PATCH" : "POST", body },
       );
       setEditorOpen(false);
@@ -178,7 +178,7 @@ export default function ManageDashboard() {
     setActionError(null);
     setDeletingId(article.id);
     try {
-      await adminRequest<null>(`kelola/berita/${article.id}/`, { method: "DELETE" });
+      await adminRequest<null>(`api/kelola/berita/${article.id}/`, { method: "DELETE" });
       await loadData();
     } catch (reason) {
       if (reason instanceof AuthenticationExpiredError) {
@@ -197,7 +197,7 @@ export default function ManageDashboard() {
     setActionError(null);
     try {
       const updated = await adminRequest<PesanMasuk>(
-        `kelola/pesan/${message.id}/tandai_dibaca/`,
+        `api/kelola/pesan/${message.id}/tandai_dibaca/`,
         { method: "PATCH" },
       );
       setMessages((current) => current.map((item) => item.id === updated.id ? updated : item));
