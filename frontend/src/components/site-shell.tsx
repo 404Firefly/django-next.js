@@ -186,7 +186,7 @@ export function SiteFooter() {
     let active = true;
     Promise.all([
       apiGet<Profil>("api/profil/"),
-      apiGet<ListResponse<TautanTerkait>>("tautan/"),
+      apiGet<ListResponse<TautanTerkait>>("api/tautan/"),
     ])
       .then(([nextProfile, nextLinks]) => {
         if (!active) return;

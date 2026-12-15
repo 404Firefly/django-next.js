@@ -22,7 +22,7 @@ export function LoginForm() {
     try {
       const tokens = await apiPost<AuthTokens>("api/auth/token/", { username, password });
       saveTokens(tokens);
-      router.replace("/kelola");
+      router.replace("api/kelola");
     } catch (reason) {
       setError(messageFromError(reason));
     } finally {
