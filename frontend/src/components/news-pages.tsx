@@ -123,7 +123,7 @@ export function NewsDetailPage({ slug }: { slug: string }) {
   useEffect(() => {
     let active = true;
     Promise.all([
-      apiGet<Berita>(`berita/${encodeURIComponent(slug)}/`),
+      apiGet<Berita>(`api/berita/${encodeURIComponent(slug)}/`),
       apiGet<Paginated<Berita>>("api/berita/?page_size=6"),
     ])
       .then(([nextArticle, relatedPage]) => {
