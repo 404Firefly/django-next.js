@@ -32,6 +32,7 @@ ALLOWED_HOSTS = [
 ]
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -224,4 +225,26 @@ MAILERS = {
             ),
         ),
     },
+}
+
+JAZZMIN_SETTINGS = {
+    "site_title": "Admin TK Aisyiyah",
+    "site_header": "TK Aisyiyah 1 Makamhaji",
+    "site_brand": "TK Aisyiyah",
+    "welcome_sign": "Selamat Datang di Dashboard Admin",
+    "copyright": "TK Aisyiyah 1 Makamhaji",
+
+    # Logo
+    "site_logo": None,
+
+    # Ikon menu
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+    },
+
+    # Tampilan
+    "show_ui_builder": True,
+    "navigation_expanded": True,
 }

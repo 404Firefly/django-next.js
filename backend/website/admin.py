@@ -93,7 +93,3 @@ class FormulirAdmin(admin.ModelAdmin):
     list_filter = ("status",)
     ordering = ("urutan", "judul")
 
-
-admin.site.site_header = "Admin Website TK Aisyiyah"
-admin.site.site_title = "Website TK Aisyiyah"
-admin.site.index_title = "Pengelolaan Konten Website"
