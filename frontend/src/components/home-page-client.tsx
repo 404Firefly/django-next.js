@@ -194,7 +194,7 @@ export default function HomePageClient() {
                     ))}
                   </div>
                 ) : (
-                  <EmptyState title="Belum ada berita yang dipublikasikan." />
+                  <EmptyState title="Belum terdapat berita terbaru yang dapat ditampilkan. Silakan kunjungi kembali halaman ini untuk memperoleh informasi terkini." />
                 )}
               </div>
             </section>
