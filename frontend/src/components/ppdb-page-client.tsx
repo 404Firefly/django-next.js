@@ -55,8 +55,8 @@ export default function PpdbPageClient() {
           <ol className={ppdbStyles["ppdb-steps"]}>
             <li>Pilih tautan formulir PPDB yang masih aktif untuk memulai proses pendaftaran.</li>
             <li>Pelajari petunjuk pengisian serta persyaratan yang tercantum pada formulir dengan saksama.</li>
-            <li>Periksa kembali jawaban sebelum mengirim pendaftaran.</li>
-            <li>Ikuti konfirmasi dan petunjuk tindak lanjut dari layanan formulir.</li>
+            <li>Pastikan seluruh informasi yang telah diisi benar dan lengkap sebelum mengirimkan formulir pendaftaran.</li>
+            <li>Perhatikan informasi konfirmasi dan ikuti petunjuk selanjutnya yang diberikan oleh penyedia formulir.</li>
           </ol>
           <p className={ppdbStyles["ppdb-muted"]}>
             Jadwal, biaya, kuota, dokumen, dan tindak lanjut tidak ditentukan di
