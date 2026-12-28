@@ -30,3 +30,41 @@ npm run dev
 ```
 
 Buka <http://localhost:3000>. Di Bash, ganti `Copy-Item` dengan `cp`.
+
+## Environment variables
+
+| Variabel | Dipakai oleh | Contoh lokal | Contoh Docker |
+|---|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Browser | `http://127.0.0.1:8000` | `http://localhost:8000` |
+| `API_INTERNAL_URL` | Server Next.js | tidak perlu | `http://api:8000` |
+
+- Isi alamat server **tanpa `/api`**, karena setiap pemanggilan di kode sudah diawali `api/`. Nilai berakhiran `/api` menghasilkan `/api/api/...` (404). `.env.example` saat ini masih berakhiran `/api`.
+- Nama file harus persis `.env.local` (tanpa spasi).
+- `NEXT_PUBLIC_*` ditanam saat build, jadi perlu build ulang setelah diubah. Jangan isi dengan rahasia.
+
+## Script
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Server pengembangan |
+| `npm run build` | Build produksi (perlu internet untuk Google Fonts) |
+| `npm run start` | Menjalankan hasil build |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Pemeriksaan tipe |
+
+## Halaman
+
+| URL | Isi | Endpoint |
+|---|---|---|
+| `/` | Hero, angka penting, layanan, berita, agenda mendatang | `profil`, `layanan`, `berita`, `agenda` |
+| `/profil` | Tentang, sejarah, visi, misi, pengurus | `profil`, `pengurus` |
+| `/layanan`, `/layanan/[slug]` | Daftar dan detail program | `layanan` |
+| `/berita` | Daftar, pencarian, pagination (`?q=`, `?page=`) | `berita` |
+| `/berita/[slug]` | Detail dan berita lainnya | `berita` |
+| `/agenda` | Akan datang dan sudah terlaksana | `agenda` |
+| `/kontak` | Kontak dan formulir pesan | `profil`, `pesan` |
+| `/ppdb` | Tautan formulir PPDB aktif | `formulir` |
+| `/masuk` | Login staf | `auth/token` |
+| `/kelola` | Dashboard pengurus | `kelola/berita`, `kelola/pesan` |
+
+Semua endpoint berada di bawah `/api/`. Halaman yang tidak ada, termasuk slug yang salah, menampilkan tampilan 404 buatan sendiri.
