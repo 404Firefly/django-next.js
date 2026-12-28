@@ -39,8 +39,8 @@
 
 | Nama | NIM | Kontribusi |
 |---|---|---|
-| Pramudita Nabiha Hamdi | L200240027 | Backend Django, REST API, database, autentikasi, dan Docker |
-| Arifa Satya Wicaksana | L200240029 | Frontend Next.js, integrasi API, UI/UX, dan dokumentasi |
+| Pramudita Nabiha Hamdi | L200240027 | Backend Django, REST API, database, autentikasi, Docker, serta memimpin dan melaksanakan survei secara langsung ke lokasi untuk mengumpulkan informasi dan kebutuhan sistem. |
+| Arifa Satya Wicaksana | L200240029 | Frontend Next.js, integrasi API, UI/UX, dokumentasi, serta melakukan tindak lanjut (follow-up) dan mengingatkan pihak terkait secara berkala agar segera mengirimkan data aktual yang diperlukan untuk pengembangan sistem. |
 
 ## Profil objek dan sumber data
 
