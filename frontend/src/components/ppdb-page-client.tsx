@@ -44,15 +44,17 @@ export default function PpdbPageClient() {
       <h1 className={ppdbStyles["page-title"]}>PPDB</h1>
 
       <div className={ppdbStyles["ppdb-note"]} role="note">
-        Halaman ini menyediakan tautan formulir Penerimaan Peserta Didik Baru (PPDB) yang masih aktif dan dapat digunakan oleh calon peserta didik. Pengisian data pendaftaran dilakukan melalui layanan formulir yang tersedia pada tautan tersebut. Situs ini tidak meminta maupun menyimpan data calon peserta didik melalui halaman ini.
+        Halaman ini menyediakan tautan formulir Penerimaan Peserta Didik Baru (PPDB) yang masih aktif dan dapat digunakan oleh calon peserta didik. 
+        Pengisian data pendaftaran dilakukan melalui layanan formulir yang tersedia pada tautan tersebut. 
+        Situs ini tidak meminta maupun menyimpan data calon peserta didik melalui halaman ini.
       </div>
 
       <div className={ppdbStyles["ppdb-grid"]}>
         <section className={ppdbStyles["ppdb-panel"]} aria-labelledby="ppdb-panduan">
           <h2 id="ppdb-panduan">Sebelum mengisi formulir</h2>
           <ol className={ppdbStyles["ppdb-steps"]}>
-            <li>Pilih tautan formulir PPDB aktif yang tersedia.</li>
-            <li>Baca petunjuk dan informasi persyaratan pada formulir tersebut.</li>
+            <li>Pilih tautan formulir PPDB yang masih aktif untuk memulai proses pendaftaran.</li>
+            <li>Pelajari petunjuk pengisian serta persyaratan yang tercantum pada formulir dengan saksama.</li>
             <li>Periksa kembali jawaban sebelum mengirim pendaftaran.</li>
             <li>Ikuti konfirmasi dan petunjuk tindak lanjut dari layanan formulir.</li>
           </ol>
