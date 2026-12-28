@@ -1,40 +1,46 @@
 # Website TK Aisyiyah 1 Makamhaji
 
-> Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336). Frontend Next.js dan backend Django REST Framework dalam satu monorepo.
+> Website tugas mata kuliah Pemrograman Web berbasis Framework (TIF1336). Aplikasi memakai Next.js sebagai frontend dan Django REST Framework sebagai API. Konten pada `seed_data` adalah data demo dan belum diverifikasi sebagai informasi resmi sekolah.
 
-> Website ini dibuat untuk tugas kuliah dan **bukan website resmi** TK Aisyiyah 1 Makamhaji.
+> Website ini dibuat untuk tugas kuliah dan bukan website resmi TK Aisyiyah 1 Makamhaji, kecuali ada persetujuan tertulis dari pihak sekolah.
 
-Dokumentasi per bagian: [frontend](frontend/README.md) · [backend](backend/README.md) · [API](docs/API.md)
+## Daftar Isi
 
-## Daftar isi
-
-- [Identitas anggota dan kontribusi](#identitas-anggota-dan-kontribusi)
-- [Objek yang dipilih](#objek-yang-dipilih)
-- [Sumber data dan izin](#sumber-data-dan-izin)
-- [Penggunaan ulang kode Tugas 1](#penggunaan-ulang-kode-tugas-1)
+- [Informasi tugas dan identitas proyek](#informasi-tugas-dan-identitas-proyek)
+- [Identitas anggota](#identitas-anggota)
+- [Profil objek dan sumber data](#profil-objek-dan-sumber-data)
 - [Teknologi dan fitur](#teknologi-dan-fitur)
-- [Arsitektur](#arsitektur)
-- [Menjalankan di laptop](#menjalankan-di-laptop)
-- [Menjalankan dengan Docker](#menjalankan-dengan-docker)
+- [Arsitektur dan struktur repository](#arsitektur-dan-struktur-repository)
+- [Persyaratan sistem](#persyaratan-sistem)
+- [Instalasi lokal](#instalasi-lokal)
 - [Environment variables](#environment-variables)
 - [Database dan seed data](#database-dan-seed-data)
 - [Dokumentasi REST API](#dokumentasi-rest-api)
-- [Autentikasi dan penyimpanan token](#autentikasi-dan-penyimpanan-token)
+- [Autentikasi dan keamanan](#autentikasi-dan-keamanan)
 - [Django Admin](#django-admin)
 - [Pengujian](#pengujian)
-- [Deployment](#deployment)
-- [Domain dan DNS](#domain-dan-dns)
+- [Docker Compose](#docker-compose)
+- [Deployment, domain, dan DNS](#deployment-domain-dan-dns)
+- [Kontribusi dan penggunaan ulang kode](#kontribusi-dan-penggunaan-ulang-kode)
 - [Akun demo penilaian](#akun-demo-penilaian)
-- [Video demo dan presentasi](#video-demo-dan-presentasi)
-- [Keterbatasan yang diketahui](#keterbatasan-yang-diketahui)
-- [Lisensi, atribusi, dan referensi](#lisensi-atribusi-dan-referensi)
+- [Lisensi dan referensi](#lisensi-dan-referensi)
 
-## Identitas anggota dan kontribusi
+## Informasi tugas dan identitas proyek
+
+| Keterangan | Nilai |
+|---|---|
+| Mata kuliah | Pemrograman Web berbasis Framework (TIF1336) |
+| Tugas | Tugas 2 — Website organisasi/AUM dengan frontend dan backend terpisah |
+| Objek proyek | TK Aisyiyah 1 Makamhaji (sesuai nama dan konten demo di source code) |
+| Status data organisasi | Belum diverifikasi; data pada seed adalah demo |
+| Repository | Monorepo `django-next.js/` |
+
+## Identitas anggota
 
 | Nama | NIM | Kontribusi |
-|---|---|---|---|
+|---|---|---|
 | Pramudita Nabiha Hamdi | L200240027 | Backend Django, REST API, database, autentikasi, dan Docker |
-| Arifa Satya Wicaksana | L200240029 | Frontend Next.js, integrasi API, UI/UX, dan dokumentasi | 
+| Arifa Satya Wicaksana | L200240029 | Frontend Next.js, integrasi API, UI/UX, dan dokumentasi |
 
 ## Profil objek dan sumber data
 
@@ -61,10 +67,6 @@ prestasi, pengurus, berita, dan agenda sekolah.
 informasi yang diperoleh dari pihak sekolah. Data pribadi peserta
 didik dan dokumentasi yang memerlukan izin tidak dipublikasikan
 tanpa persetujuan pihak terkait.
-
-## Penggunaan ulang kode Tugas 1
-
-Tidak ada kode Tugas 1 yang dipakai ulang.
 
 ## Teknologi dan fitur
 
@@ -321,6 +323,6 @@ Belum tersedia.
 
 Lisensi aplikasi: **Belum ditentukan**. Pastikan aset pihak ketiga memiliki izin dan atribusi masing-masing.
 
-Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg)
+Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
 
 Referensi teknis: [Django](https://docs.djangoproject.com/), [Django REST Framework](https://www.django-rest-framework.org/), [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/), [drf-spectacular](https://drf-spectacular.readthedocs.io/), [Next.js](https://nextjs.org/docs), [Docker Compose](https://docs.docker.com/compose/), [Supabase Storage S3](https://supabase.com/docs/guides/storage/s3).
