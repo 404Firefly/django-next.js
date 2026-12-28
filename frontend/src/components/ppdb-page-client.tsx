@@ -74,8 +74,8 @@ export default function PpdbPageClient() {
           />
           {!loading && !error && forms.length === 0 ? (
             <EmptyState title="Formulir PPDB belum tersedia">
-              Belum ada tautan formulir aktif dengan keterangan PPDB di sistem
-              pengelola. Silakan periksa kembali nanti.
+              Saat ini belum tersedia tautan formulir PPDB yang dapat digunakan. 
+              Silakan kunjungi kembali halaman ini secara berkala untuk memperoleh informasi pendaftaran terbaru.
             </EmptyState>
           ) : null}
           {!loading && !error && forms.length > 0 ? (
