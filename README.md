@@ -62,6 +62,10 @@ informasi yang diperoleh dari pihak sekolah. Data pribadi peserta
 didik dan dokumentasi yang memerlukan izin tidak dipublikasikan
 tanpa persetujuan pihak terkait.
 
+## Penggunaan ulang kode Tugas 1
+
+Tidak ada kode Tugas 1 yang dipakai ulang.
+
 ## Teknologi dan fitur
 
 **Teknologi:** Python 3.12+, Django 6, Django REST Framework, SimpleJWT, drf-spectacular, django-filter, Jazzmin, WhiteNoise, SQLite/PostgreSQL, uv; Node.js 22, Next.js App Router 16, React 19, TypeScript, Tailwind CSS 4, npm; Docker Compose dengan PostgreSQL 17.
@@ -317,6 +321,6 @@ Belum tersedia.
 
 Lisensi aplikasi: **Belum ditentukan**. Pastikan aset pihak ketiga memiliki izin dan atribusi masing-masing.
 
-Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
+Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg)
 
 Referensi teknis: [Django](https://docs.djangoproject.com/), [Django REST Framework](https://www.django-rest-framework.org/), [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/), [drf-spectacular](https://drf-spectacular.readthedocs.io/), [Next.js](https://nextjs.org/docs), [Docker Compose](https://docs.docker.com/compose/), [Supabase Storage S3](https://supabase.com/docs/guides/storage/s3).
