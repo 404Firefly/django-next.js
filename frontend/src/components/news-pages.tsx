@@ -94,7 +94,7 @@ export function NewsListing({
         </div>
       ) : null}
       {!loading && !error && result?.results.length === 0 ? (
-        <EmptyState title="Berita tidak ditemukan." />
+        <EmptyState title="Berita yang Anda cari belum ditemukan. Silakan gunakan kata kunci lainnya." />
       ) : null}
       {result && pageCount > 1 ? (
         <nav className={newsStyles["pagination"]} aria-label="Navigasi halaman berita">
@@ -161,7 +161,7 @@ export function NewsDetailPage({ slug }: { slug: string }) {
     return (
       <div className={uiStyles["not-found"]}>
         <strong>404</strong>
-        <h1>Berita tidak ditemukan</h1>
+        <h1>Informasi berita yang Anda cari tidak tersedia.</h1>
         <Link className={uiStyles["back-link"]} href="/berita">Kembali ke berita →</Link>
       </div>
     );
