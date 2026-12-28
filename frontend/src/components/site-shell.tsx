@@ -257,7 +257,6 @@ export function SiteFooter() {
       </div>
       <div className={shellStyles["footer-bottom"]}>
         <p>
-          Website ini dibuat untuk tugas kuliah Pemrograman Web berbasis Framework,
           bukan website resmi organisasi.
         </p>
         <p>
