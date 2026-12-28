@@ -212,7 +212,7 @@ export default function HomePageClient() {
                   ))}
                 </div>
               ) : (
-                <EmptyState title="Belum ada agenda mendatang." />
+                <EmptyState title="Saat ini belum terdapat agenda kegiatan yang akan dilaksanakan. Informasi kegiatan terbaru akan kami sampaikan melalui halaman ini." />
               )}
             </section>
 
