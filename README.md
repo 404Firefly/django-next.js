@@ -1,46 +1,40 @@
 # Website TK Aisyiyah 1 Makamhaji
 
-> Website tugas mata kuliah Pemrograman Web berbasis Framework (TIF1336). Aplikasi memakai Next.js sebagai frontend dan Django REST Framework sebagai API. Konten pada `seed_data` adalah data demo dan belum diverifikasi sebagai informasi resmi sekolah.
+> Tugas 2 mata kuliah Pemrograman Web berbasis Framework (TIF1336). Frontend Next.js dan backend Django REST Framework dalam satu monorepo.
 
-> Website ini dibuat untuk tugas kuliah dan bukan website resmi TK Aisyiyah 1 Makamhaji, kecuali ada persetujuan tertulis dari pihak sekolah.
+> Website ini dibuat untuk tugas kuliah dan **bukan website resmi** TK Aisyiyah 1 Makamhaji.
 
-## Daftar Isi
+Dokumentasi per bagian: [frontend](frontend/README.md) · [backend](backend/README.md) · [API](docs/API.md)
 
-- [Informasi tugas dan identitas proyek](#informasi-tugas-dan-identitas-proyek)
-- [Identitas anggota](#identitas-anggota)
-- [Profil objek dan sumber data](#profil-objek-dan-sumber-data)
+## Daftar isi
+
+- [Identitas anggota dan kontribusi](#identitas-anggota-dan-kontribusi)
+- [Objek yang dipilih](#objek-yang-dipilih)
+- [Sumber data dan izin](#sumber-data-dan-izin)
+- [Penggunaan ulang kode Tugas 1](#penggunaan-ulang-kode-tugas-1)
 - [Teknologi dan fitur](#teknologi-dan-fitur)
-- [Arsitektur dan struktur repository](#arsitektur-dan-struktur-repository)
-- [Persyaratan sistem](#persyaratan-sistem)
-- [Instalasi lokal](#instalasi-lokal)
+- [Arsitektur](#arsitektur)
+- [Menjalankan di laptop](#menjalankan-di-laptop)
+- [Menjalankan dengan Docker](#menjalankan-dengan-docker)
 - [Environment variables](#environment-variables)
 - [Database dan seed data](#database-dan-seed-data)
 - [Dokumentasi REST API](#dokumentasi-rest-api)
-- [Autentikasi dan keamanan](#autentikasi-dan-keamanan)
+- [Autentikasi dan penyimpanan token](#autentikasi-dan-penyimpanan-token)
 - [Django Admin](#django-admin)
 - [Pengujian](#pengujian)
-- [Docker Compose](#docker-compose)
-- [Deployment, domain, dan DNS](#deployment-domain-dan-dns)
-- [Kontribusi dan penggunaan ulang kode](#kontribusi-dan-penggunaan-ulang-kode)
+- [Deployment](#deployment)
+- [Domain dan DNS](#domain-dan-dns)
 - [Akun demo penilaian](#akun-demo-penilaian)
-- [Lisensi dan referensi](#lisensi-dan-referensi)
+- [Video demo dan presentasi](#video-demo-dan-presentasi)
+- [Keterbatasan yang diketahui](#keterbatasan-yang-diketahui)
+- [Lisensi, atribusi, dan referensi](#lisensi-atribusi-dan-referensi)
 
-## Informasi tugas dan identitas proyek
-
-| Keterangan | Nilai |
-|---|---|
-| Mata kuliah | Pemrograman Web berbasis Framework (TIF1336) |
-| Tugas | Tugas 2 — Website organisasi/AUM dengan frontend dan backend terpisah |
-| Objek proyek | TK Aisyiyah 1 Makamhaji (sesuai nama dan konten demo di source code) |
-| Status data organisasi | Belum diverifikasi; data pada seed adalah demo |
-| Repository | Monorepo `django-next.js/` |
-
-## Identitas anggota
+## Identitas anggota dan kontribusi
 
 | Nama | NIM | Kontribusi |
-|---|---|---|
+|---|---|---|---|
 | Pramudita Nabiha Hamdi | L200240027 | Backend Django, REST API, database, autentikasi, dan Docker |
-| Arifa Satya Wicaksana | L200240029 | Frontend Next.js, integrasi API, UI/UX, dan dokumentasi |
+| Arifa Satya Wicaksana | L200240029 | Frontend Next.js, integrasi API, UI/UX, dan dokumentasi | 
 
 ## Profil objek dan sumber data
 
