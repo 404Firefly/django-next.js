@@ -68,3 +68,27 @@ Buka <http://localhost:3000>. Di Bash, ganti `Copy-Item` dengan `cp`.
 | `/kelola` | Dashboard pengurus | `kelola/berita`, `kelola/pesan` |
 
 Semua endpoint berada di bawah `/api/`. Halaman yang tidak ada, termasuk slug yang salah, menampilkan tampilan 404 buatan sendiri.
+
+## Struktur
+
+```text
+frontend/
+├── public/          # logo, foto, dan ilustrasi
+├── src/
+│   ├── app/         # route, layout, loading, error, not-found
+│   ├── components/  # tampilan tiap halaman dan CSS Modules
+│   └── lib/
+│       ├── api.ts     # alamat API, GET/POST, pesan error
+│       ├── auth.ts    # token, refresh, request staf
+│       ├── format.ts  # format tampilan
+│       └── types.ts   # tipe data API
+├── Dockerfile
+└── next.config.ts
+```
+
+## Integrasi API
+
+- Data diambil di komponen klien dengan `cache: "no-store"`, sehingga berita baru muncul tanpa build ulang.
+- Pengambilan data memiliki tampilan loading dan error.
+- Error validasi formulir kontak ditampilkan per field.
+- Judul tab halaman detail berita dan layanan diperbarui di browser setelah data dimuat.
