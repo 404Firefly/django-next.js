@@ -38,7 +38,7 @@ export function ServiceListPage() {
       <h1 className={cardStyles["page-title"]}>Layanan dan program</h1>
       <ContentFeedback loading={loading} error={error} />
       {!loading && !error && services.length === 0 ? (
-        <EmptyState title="Belum ada layanan yang dipublikasikan." />
+        <EmptyState title="Informasi layanan dan program belum tersedia saat ini. Silakan kunjungi kembali halaman ini untuk memperoleh pembaruan." />
       ) : null}
       {services.length ? (
         <div className={cardStyles["card-grid"]}>
