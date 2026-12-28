@@ -92,3 +92,24 @@ frontend/
 - Pengambilan data memiliki tampilan loading dan error.
 - Error validasi formulir kontak ditampilkan per field.
 - Judul tab halaman detail berita dan layanan diperbarui di browser setelah data dimuat.
+
+## Dashboard dan penyimpanan token
+
+Login di `/masuk` memanggil `POST /api/auth/token/`. Di `/kelola`, staf dapat menambah, mengubah, dan menghapus berita (termasuk draf dan gambar sampul), membaca pesan, menandai pesan sudah dibaca, dan keluar. Tanpa sesi, pengguna diarahkan ke `/masuk`.
+
+- **Lokasi token:** access dan refresh token disimpan di `sessionStorage` (kunci `tk-aisyiyah-auth`), berlaku selama tab terbuka.
+- **Risiko:** JavaScript pada origin yang sama dapat membacanya, sehingga celah XSS dapat membocorkan token.
+- **Token kedaluwarsa:** saat API membalas 401, frontend meminta access token baru lewat `/api/auth/token/refresh/` lalu mengulang permintaan. Jika gagal, token dihapus dan pengguna harus login ulang.
+- **Keluar:** token dihapus dari browser, tetapi tidak dicabut di server.
+
+## Docker dan deployment
+
+`Dockerfile` memakai multi-stage build dan `output: "standalone"`, dijalankan dengan `node server.js` sebagai user non-root. Cara menjalankan seluruh layanan ada di [README utama](../README.md#menjalankan-dengan-docker).
+
+Untuk Vercel: set Root Directory ke `frontend/`, isi `NEXT_PUBLIC_API_URL` dengan alamat HTTPS API (tanpa `/api`), dan tambahkan domain frontend ke `CORS_ALLOWED_ORIGINS` di backend.
+
+## Atribusi
+
+Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
+
+Website ini dibuat untuk tugas kuliah dan bukan website resmi TK Aisyiyah 1 Makamhaji.
