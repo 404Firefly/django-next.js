@@ -50,7 +50,7 @@ export default function ProfilePageClient() {
 
   return (
     <div className={uiStyles["page-container"]}>
-      <h1 className={profileStyles["page-title"]}>{profile?.nama || "Profil organisasi"}</h1>
+      <h1 className={profileStyles["page-title"]}>{profile?.nama || "Profil Sekolah"}</h1>
       <ContentFeedback loading={loading} error={error} />
       {profile ? (
         <>
@@ -62,8 +62,8 @@ export default function ProfilePageClient() {
             />
           ) : null}
           <section className={profileStyles["page-section"]}>
-            <h2>Tentang kami</h2>
-            <p className={profileStyles["prose-copy"]}>{profile.tentang || "Informasi belum tersedia."}</p>
+            <h2>Tentang Sekolah</h2>
+            <p className={profileStyles["prose-copy"]}>{profile.tentang || "Informasi mengenai bagian ini belum tersedia untuk ditampilkan."}</p>
           </section>
           {profile.sejarah ? (
             <section className={profileStyles["page-section"]}>
