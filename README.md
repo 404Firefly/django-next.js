@@ -326,3 +326,6 @@ Lisensi aplikasi: **Belum ditentukan**. Pastikan aset pihak ketiga memiliki izin
 Logo Muhammadiyah: K. H. Siradj Dahlan, vektor oleh Hibensis, via Wikimedia Commons, lisensi CC BY-SA 4.0.
 
 Referensi teknis: [Django](https://docs.djangoproject.com/), [Django REST Framework](https://www.django-rest-framework.org/), [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/), [drf-spectacular](https://drf-spectacular.readthedocs.io/), [Next.js](https://nextjs.org/docs), [Docker Compose](https://docs.docker.com/compose/), [Supabase Storage S3](https://supabase.com/docs/guides/storage/s3).
+
+## Link video demo
+https://drive.google.com/file/d/1SfbVgVPY59mWAzcZ7gf-KpNNB_ywfqXU/view?usp=drivesdk
